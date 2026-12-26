@@ -1047,6 +1047,351 @@
         ],
         saveSummary: `${r.name} Block Plan (${cols}×${rows} @ ${formatFraction(bSize)} = ${formatFraction(finW)}×${formatFraction(finL)}): Bg ${ydBg}, Pri ${ydPri}, Contrast ${ydSec}`
       };
+    },
+
+    /* ==== 11. ON-POINT (DIAGONAL SET) QUILT & SETTING TRIANGLES ==== */
+    onpoint(root) {
+      const fin = Math.max(2, parseInches(root.querySelector("#op-block").value, 10));
+      const cols = Math.max(2, Math.round(parseInches(root.querySelector("#op-cols").value, 4)));
+      const rows = Math.max(2, Math.round(parseInches(root.querySelector("#op-rows").value, 5)));
+      const mode = root.querySelector("#op-mode").value; // "trim" or "exact"
+      const wof = parseInches(root.querySelector("#op-wof").value, 42);
+
+      const diag = fin * Math.SQRT2;
+      const quiltW = cols * diag;
+      const quiltL = rows * diag;
+
+      const mainBlocks = cols * rows;
+      const altBlocks = (cols - 1) * (rows - 1);
+      const totalFullBlocks = mainBlocks + altBlocks;
+
+      const sideTrianglesNeeded = (cols - 1) * 2 + (rows - 1) * 2;
+      const sideSquaresToCut = Math.ceil(sideTrianglesNeeded / 4); // QSTs!
+      const sideCutSizeRaw = diag + (mode === "trim" ? 1.5 : 1.25);
+      const sideCutSize = Math.ceil(sideCutSizeRaw * 8) / 8;
+
+      const cornerSquaresToCut = 2; // 4 corners = 2 squares sliced once (HSTs!)
+      const cornerCutSizeRaw = fin / Math.SQRT2 + (mode === "trim" ? 1.125 : 0.875);
+      const cornerCutSize = Math.ceil(cornerCutSizeRaw * 8) / 8;
+
+      const sidePerWof = Math.max(1, Math.floor(wof / sideCutSize));
+      const sideInches = Math.ceil(sideSquaresToCut / sidePerWof) * sideCutSize;
+      const cornerInches = cornerCutSize; // 2 squares fit in 1 WOF row
+      const totalSettingYardage = formatYardsEighths(sideInches + cornerInches);
+
+      const svg = `
+        <svg viewBox="0 0 460 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="On-point diagonal quilt block and setting triangle layout">
+          <rect x="145" y="14" width="170" height="170" fill="#FAF7F2" stroke="#1B2537" stroke-width="2"/>
+          <polygon points="230,14 272.5,56.5 230,99 187.5,56.5" fill="#B64B2B" stroke="#1B2537" stroke-width="1.4"/>
+          <polygon points="187.5,56.5 230,99 187.5,141.5 145,99" fill="#B64B2B" stroke="#1B2537" stroke-width="1.4"/>
+          <polygon points="272.5,56.5 315,99 272.5,141.5 230,99" fill="#B64B2B" stroke="#1B2537" stroke-width="1.4"/>
+          <polygon points="230,99 272.5,141.5 230,184 187.5,141.5" fill="#B64B2B" stroke="#1B2537" stroke-width="1.4"/>
+          <polygon points="145,14 230,14 187.5,56.5" fill="#2C4C7E" opacity="0.28"/>
+          <polygon points="230,14 315,14 272.5,56.5" fill="#2C4C7E" opacity="0.28"/>
+          <text x="72" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#2C4C7E">Side QST Sq:</text>
+          <text x="72" y="110" text-anchor="middle" font-size="13" font-weight="700" fill="#1B2537">${formatFraction(sideCutSize)}</text>
+          <text x="388" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#B64B2B">Corner Sq:</text>
+          <text x="388" y="110" text-anchor="middle" font-size="13" font-weight="700" fill="#1B2537">${formatFraction(cornerCutSize)}</text>
+          <text x="230" y="199" text-anchor="middle" font-size="11" font-weight="700" fill="#1B2537">Diagonal Block Span: ${formatFraction(diag)} &bull; Finished Top: ${formatFraction(quiltW)} &times; ${formatFraction(quiltL)}</text>
+        </svg>`;
+
+      return {
+        heroLabel: "Finished On-Point Quilt Top Dimensions",
+        heroValue: `${formatFraction(quiltW)} × ${formatFraction(quiltL)}`,
+        heroSub: `Setting Triangles Fabric: ${totalSettingYardage} | Total Full Blocks: ${totalFullBlocks} (${mainBlocks} main + ${altBlocks} alternate)`,
+        metrics: [
+          { key: "Side Setting Squares (Cut 2× Diag → 4 QSTs)", val: `Cut ${sideSquaresToCut} sq @ ${formatFraction(sideCutSize)}` },
+          { key: "Corner Setting Squares (Cut 1× Diag → 2 HSTs)", val: `Cut 2 sq @ ${formatFraction(cornerCutSize)}` },
+          { key: "Side Triangles Needed", val: `${sideTrianglesNeeded} QSTs (yields ${sideSquaresToCut * 4})` },
+          { key: "Diagonal Block Measurement", val: formatFraction(diag) }
+        ],
+        diagramTitle: "On-Point Diamond Grid & Straight-Grain Setting Triangles",
+        svg,
+        steps: [
+          `Piece <strong>${mainBlocks} primary blocks</strong> plus <strong>${altBlocks} alternate interior blocks</strong> (${totalFullBlocks} blocks total), each finishing at <strong>${formatFraction(fin)}</strong> (unfinished ${formatFraction(fin + 0.5)}).`,
+          `For straight-grain <strong>Side Setting Triangles</strong>, cut <strong>${sideSquaresToCut} large squares at ${formatFraction(sideCutSize)} × ${formatFraction(sideCutSize)}</strong> and slice each square diagonally TWICE (an X) to yield ${sideSquaresToCut * 4} Quarter-Square Triangles.`,
+          `For straight-grain <strong>Corner Triangles</strong>, cut <strong>2 squares at ${formatFraction(cornerCutSize)} × ${formatFraction(cornerCutSize)}</strong> and slice each diagonally ONCE to yield 4 corners. Buy <strong>${totalSettingYardage}</strong> for all setting & corner triangles.`
+        ],
+        chains: [
+          { label: `Calculate Backing for ${formatFraction(quiltW)} × ${formatFraction(quiltL)} →`, href: `/quilt-backing-calculator/?w=${encodeURIComponent(quiltW.toFixed(2))}&l=${encodeURIComponent(quiltL.toFixed(2))}` },
+          { label: `Calculate Binding →`, href: `/quilt-binding-calculator/?w=${encodeURIComponent(quiltW.toFixed(2))}&l=${encodeURIComponent(quiltL.toFixed(2))}` }
+        ],
+        saveSummary: `On-Point Quilt (${cols}×${rows} @ ${formatFraction(fin)} = ${formatFraction(quiltW)}×${formatFraction(quiltL)}): ${totalFullBlocks} blocks, ${sideSquaresToCut} side sq @ ${formatFraction(sideCutSize)}, 2 corner sq @ ${formatFraction(cornerCutSize)} (Buy ${totalSettingYardage})`
+      };
+    },
+
+    /* ==== 12. T-SHIRT & MEMORY QUILT + PELLON SF101 INTERFACING ==== */
+    tshirt(root) {
+      const cols = Math.max(2, Math.round(parseInches(root.querySelector("#ts-cols").value, 4)));
+      const rows = Math.max(2, Math.round(parseInches(root.querySelector("#ts-rows").value, 5)));
+      const panelFin = parseInches(root.querySelector("#ts-panel").value, 12);
+      const sashFin = parseInches(root.querySelector("#ts-sash").value, 2);
+      const borderFin = parseInches(root.querySelector("#ts-border").value, 3);
+      const sfWidth = parseInches(root.querySelector("#ts-sf").value, 20);
+
+      const shirts = cols * rows;
+      const panelCut = panelFin + 0.5;
+      const finW = cols * panelFin + (cols - 1) * sashFin + borderFin * 2;
+      const finL = rows * panelFin + (rows - 1) * sashFin + borderFin * 2;
+
+      // Fusible interfacing (cut 1" larger than finished graphic = panelFin + 1")
+      const interSq = panelFin + 1;
+      const interAcross = Math.max(1, Math.floor(sfWidth / interSq));
+      const interInches = Math.ceil(shirts / interAcross) * interSq;
+      const interYards = formatYardsEighths(interInches);
+
+      // Sashing + Cornerstones
+      const sashCutW = sashFin > 0 ? sashFin + 0.5 : 0;
+      const sashShortCount = sashFin > 0 ? (cols - 1) * rows + (rows - 1) * cols : 0;
+      const sashPerWof = sashFin > 0 ? Math.max(1, Math.floor(42 / panelCut)) : 1;
+      const sashInches = sashFin > 0 ? Math.ceil(sashShortCount / sashPerWof) * sashCutW : 0;
+
+      // Border
+      const bCutW = borderFin > 0 ? borderFin + 0.5 : 0;
+      const bLinear = borderFin > 0 ? 2 * (finL - 2 * borderFin) + 2 * finW : 0;
+      const bInches = borderFin > 0 ? Math.ceil(bLinear / 40) * bCutW : 0;
+
+      const svg = `
+        <svg viewBox="0 0 460 195" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="T-shirt memory quilt layout and stabilizer diagram">
+          <rect x="150" y="14" width="160" height="168" fill="#2C4C7E" stroke="#1B2537" stroke-width="2"/>
+          <rect x="162" y="26" width="136" height="144" fill="#FAF7F2" stroke="#1B2537" stroke-width="1.2"/>
+          ${Array.from({ length: 4 }, (_, r) =>
+            Array.from({ length: 3 }, (_, c) =>
+              `<rect x="${168 + c * 42}" y="${32 + r * 34}" width="38" height="30" rx="3" fill="#F9ECE7" stroke="#B64B2B" stroke-width="1.3"/>`
+            ).join("")
+          ).join("")}
+          <text x="72" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#1B2537">${shirts} T-Shirts</text>
+          <text x="72" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#B64B2B">Cut ${formatFraction(panelCut)} sq</text>
+          <text x="388" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#1B2537">SF101 Interfacing</text>
+          <text x="388" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="#2C4C7E">${interYards}</text>
+        </svg>`;
+
+      return {
+        heroLabel: `Finished T-Shirt Quilt Size (${shirts} Shirt Panels)`,
+        heroValue: `${formatFraction(finW)} × ${formatFraction(finL)}`,
+        heroSub: `Fusible Interfacing (${formatFraction(sfWidth)} Bolt): Buy ${interYards} | Sashing: ${sashFin > 0 ? formatYardsEighths(sashInches) : "None"}`,
+        metrics: [
+          { key: "T-Shirts / Graphic Panels", val: `${shirts} panels (${cols} × ${rows})` },
+          { key: "Trimmed Shirt Cut Size", val: `${formatFraction(panelCut)} × ${formatFraction(panelCut)}` },
+          { key: `Fusible Interfacing (${formatFraction(sfWidth)} wide)`, val: interYards },
+          { key: "Outer Border Yardage (42″ WOF)", val: borderFin > 0 ? formatYardsEighths(bInches) : "No border" }
+        ],
+        diagramTitle: `T-Shirt Memory Quilt Architecture (${cols}×${rows} Grid)`,
+        svg,
+        steps: [
+          `Rough-cut ${shirts} T-shirt fronts/backs at least 15″–16″ square and fuse <strong>${formatFraction(interSq)} squares</strong> of lightweight woven fusible interfacing (e.g., Pellon SF101 — buy <strong>${interYards}</strong> of ${formatFraction(sfWidth)}-wide bolt) onto the wrong side before final rotary trimming!`,
+          `Center your acrylic ruler over each stabilized graphic and trim cleanly to <strong>${formatFraction(panelCut)} × ${formatFraction(panelCut)}</strong>.`,
+          `Join with ${sashFin > 0 ? formatFraction(sashCutW) + " cut sashing strips (" + formatYardsEighths(sashInches) + ")" : "direct 1/4″ seams"}${borderFin > 0 ? " and frame with a " + formatFraction(bCutW) + " cut border (" + formatYardsEighths(bInches) + ")" : ""} to finish at <strong>${formatFraction(finW)} × ${formatFraction(finL)}</strong>.`
+        ],
+        chains: [
+          { label: `Calculate Backing for ${formatFraction(finW)} × ${formatFraction(finL)} →`, href: `/quilt-backing-calculator/?w=${encodeURIComponent(finW)}&l=${encodeURIComponent(finL)}` },
+          { label: `Price This Custom T-Shirt Quilt →`, href: `/quilt-pricing-cost-calculator/?w=${encodeURIComponent(finW)}&l=${encodeURIComponent(finL)}` }
+        ],
+        saveSummary: `T-Shirt Quilt (${shirts} shirts @ ${formatFraction(panelFin)} = ${formatFraction(finW)}×${formatFraction(finL)}): Buy ${interYards} SF101 interfacing (${formatFraction(sfWidth)} bolt), ${formatYardsEighths(sashInches)} sashing`
+      };
+    },
+
+    /* ==== 13. FLANNEL RAG QUILT YARDAGE & FRINGE CALCULATOR ==== */
+    rag(root) {
+      const targetW = parseInches(root.querySelector("#rg-w").value, 50);
+      const targetL = parseInches(root.querySelector("#rg-l").value, 64);
+      const finSq = Math.max(3, parseInches(root.querySelector("#rg-sq").value, 8));
+      const seam = parseInches(root.querySelector("#rg-seam").value, 0.5);
+      const wof = parseInches(root.querySelector("#rg-wof").value, 40);
+
+      const cols = Math.max(2, Math.round(targetW / finSq));
+      const rows = Math.max(2, Math.round(targetL / finSq));
+      const totalBlocks = cols * rows;
+      const actualW = cols * finSq;
+      const actualL = rows * finSq;
+
+      const outerCut = finSq + seam * 2; // Top & Back flannel squares
+      const innerCut = finSq - 0.5; // Batting square 1/2" inside stitch line so never caught in fringe!
+
+      const outerPerStrip = Math.max(1, Math.floor(wof / outerCut));
+      const outerInchesOneSide = Math.ceil(totalBlocks / outerPerStrip) * outerCut;
+      const topFlannelYds = formatYardsEighths(outerInchesOneSide);
+      const backFlannelYds = formatYardsEighths(outerInchesOneSide);
+      const combinedFlannelYds = formatYardsEighths(outerInchesOneSide * 2);
+
+      const innerPerStrip = Math.max(1, Math.floor(wof / innerCut));
+      const innerInches = Math.ceil(totalBlocks / innerPerStrip) * innerCut;
+      const battingFlannelYds = formatYardsEighths(innerInches);
+
+      const svg = `
+        <svg viewBox="0 0 460 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3-layer rag quilt square and batting margin diagram">
+          <rect x="155" y="18" width="150" height="150" fill="#F9ECE7" stroke="#B64B2B" stroke-width="2" stroke-dasharray="4 2"/>
+          <rect x="172" y="35" width="116" height="116" fill="none" stroke="#1B2537" stroke-width="2"/>
+          <rect x="182" y="45" width="96" height="96" fill="#E8EEF7" stroke="#2C4C7E" stroke-width="1.5"/>
+          <line x1="182" y1="45" x2="278" y2="141" stroke="#2C4C7E" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <line x1="278" y1="45" x2="182" y2="141" stroke="#2C4C7E" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="230" y="183" text-anchor="middle" font-size="11" font-weight="700" fill="#1B2537">Outer Flannel: ${formatFraction(outerCut)} sq &bull; Inner Batting: ${formatFraction(innerCut)} sq (X-quilted)</text>
+        </svg>`;
+
+      return {
+        heroLabel: `Flannel Yardage (${cols}×${rows} = ${totalBlocks} Rag Blocks)`,
+        heroValue: `${topFlannelYds} Top + ${backFlannelYds} Back`,
+        heroSub: `Finished Size: ${formatFraction(actualW)} × ${formatFraction(actualL)} | Inner Middle Layer: ${battingFlannelYds}`,
+        metrics: [
+          { key: "Top & Back Flannel Cut Size", val: `${totalBlocks} pairs @ ${formatFraction(outerCut)} sq` },
+          { key: "Inner Batting Square Cut Size", val: `${totalBlocks} sq @ ${formatFraction(innerCut)} sq` },
+          { key: "Single-Fabric Total (Top + Back)", val: combinedFlannelYds },
+          { key: "Exposed Fringe Seam Width", val: formatFraction(seam) }
+        ],
+        diagramTitle: "3-Layer Rag Block Sandwich (Batting Hidden Inside Fringe Seam)",
+        svg,
+        steps: [
+          `Pre-wash Question: Do <strong>NOT</strong> pre-wash cotton flannel if you want lush shrinkage bloom, OR pre-wash only to check bleeding—then cut <strong>${totalBlocks} top squares</strong> and <strong>${totalBlocks} backing squares</strong> at <strong>${formatFraction(outerCut)} × ${formatFraction(outerCut)}</strong>.`,
+          `Cut <strong>${totalBlocks} middle batting (or flannel) squares</strong> smaller at <strong>${formatFraction(innerCut)} × ${formatFraction(innerCut)}</strong>, center each inside a top/back pair, and stitch an X corner-to-corner.`,
+          `Join blocks <strong>wrong-sides together</strong> with all raw seam allowances sticking out on the FRONT using a <strong>${formatFraction(seam)} seam</strong>, stitch a ${formatFraction(seam)} outer border seam, clip fringe every 1/4″ (stopping 1/8″ shy of stitches!), and wash/dry to bloom.`
+        ],
+        chains: [
+          { label: `Price Your Rag Quilt →`, href: `/quilt-pricing-cost-calculator/?w=${encodeURIComponent(actualW)}&l=${encodeURIComponent(actualL)}` }
+        ],
+        saveSummary: `Rag Quilt (${cols}×${rows} = ${totalBlocks} blocks, ${formatFraction(actualW)}×${formatFraction(actualL)}): Cut ${formatFraction(outerCut)} flannel (${topFlannelYds} top + ${backFlannelYds} back) & ${formatFraction(innerCut)} inner batting (${battingFlannelYds})`
+      };
+    },
+
+    /* ==== 14. HEXAGON & ENGLISH PAPER PIECING (EPP) CALCULATOR ==== */
+    hexagon(root) {
+      const side = Math.max(0.5, parseInches(root.querySelector("#hx-side").value, 1));
+      const qw = parseInches(root.querySelector("#hx-w").value, 50);
+      const ql = parseInches(root.querySelector("#hx-l").value, 64);
+      const baste = parseInches(root.querySelector("#hx-baste").value, 0.375);
+      const wof = parseInches(root.querySelector("#hx-wof").value, 42);
+
+      const ptToPt = 2 * side;
+      const flatToFlat = Math.sqrt(3) * side;
+
+      // Honeycomb tessellation step horizontally = 1.5 * side; vertically = flatToFlat
+      const cols = Math.ceil(qw / (1.5 * side)) + 1;
+      const rows = Math.ceil(ql / flatToFlat) + 1;
+      const totalHexies = cols * rows;
+
+      const cutSquare = Math.ceil((ptToPt + baste * 2) * 8) / 8;
+      const perWof = Math.max(1, Math.floor(wof / cutSquare));
+      const totalInches = Math.ceil(totalHexies / perWof) * cutSquare;
+      const totalYards = formatYardsEighths(totalInches);
+
+      const charmsNeeded = cutSquare <= 5 ? Math.ceil(totalHexies / (Math.floor(5 / cutSquare) ** 2)) : 0;
+
+      const svg = `
+        <svg viewBox="0 0 460 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="English paper piecing hexagon geometry">
+          <polygon points="105,35 155,35 180,78 155,121 105,121 80,78" fill="#F9ECE7" stroke="#B64B2B" stroke-width="2.2"/>
+          <polygon points="113,47 147,47 164,78 147,109 113,109 96,78" fill="#FFFFFF" stroke="#1B2537" stroke-width="1.8" stroke-dasharray="4 2"/>
+          <g fill="#E8EEF7" stroke="#2C4C7E" stroke-width="1.5">
+            <polygon points="270,40 296,40 309,62 296,84 270,84 257,62"/>
+            <polygon points="309,62 335,62 348,84 335,106 309,106 296,84" fill="#F9ECE7"/>
+            <polygon points="270,84 296,84 309,106 296,128 270,128 257,106"/>
+            <polygon points="348,40 374,40 387,62 374,84 348,84 335,62"/>
+            <polygon points="348,84 374,84 387,106 374,128 348,128 335,106"/>
+          </g>
+          <text x="130" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="#1B2537">${formatFraction(side)} Side Paper Template</text>
+          <text x="325" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="#2C4C7E">Cut ${formatFraction(cutSquare)} Fabric Squares</text>
+        </svg>`;
+
+      return {
+        heroLabel: `Total Hexagons Needed (~${formatFraction(qw)} × ${formatFraction(ql)})`,
+        heroValue: `${totalHexies.toLocaleString("en-US")} Hexies`,
+        heroSub: `Combined Scrappy Yardage: ${totalYards} (Cut ${formatFraction(cutSquare)} squares)`,
+        metrics: [
+          { key: "Point-to-Point Paper Width", val: formatFraction(ptToPt) },
+          { key: "Flat-to-Flat Paper Height", val: `${flatToFlat.toFixed(2)}″` },
+          { key: "Fabric Square to Baste", val: `${formatFraction(cutSquare)} × ${formatFraction(cutSquare)}` },
+          { key: "5″ Charm Squares Equivalent", val: charmsNeeded > 0 ? `${charmsNeeded} Charm sq (${Math.ceil(charmsNeeded / 42)} packs)` : "Use Layer Cakes / Yardage" }
+        ],
+        diagramTitle: "EPP Paper Template (Inner) & Basting Seam Allowance (Outer)",
+        svg,
+        steps: [
+          `Order or punch <strong>${totalHexies.toLocaleString("en-US")} hexagon paper templates</strong> sized by <strong>${formatFraction(side)} side length</strong> (note: US EPP papers are always sold by single side length, NOT total width!).`,
+          `Cut <strong>${totalHexies.toLocaleString("en-US")} fabric squares measuring ${formatFraction(cutSquare)} × ${formatFraction(cutSquare)}</strong> (Buy <strong>${totalYards}</strong> total across your print assortment) and snip corners lightly if desired.`,
+          `Glue-baste or thread-baste the ${formatFraction(baste)} allowance around each paper template and whipstitch edges together into Grandmother's Flower Garden rosettes or honeycomb rows.`
+        ],
+        chains: [
+          { label: `Calculate Backing for ${formatFraction(qw)} × ${formatFraction(ql)} →`, href: `/quilt-backing-calculator/?w=${encodeURIComponent(qw)}&l=${encodeURIComponent(ql)}` }
+        ],
+        saveSummary: `Hexagon EPP Quilt (${totalHexies} hexies @ ${formatFraction(side)} side for ${formatFraction(qw)}×${formatFraction(ql)}): Cut ${formatFraction(cutSquare)} fabric squares (Buy ${totalYards})`
+      };
+    },
+
+    /* ==== 15. LOG CABIN BLOCK STRIP & YARDAGE CALCULATOR ==== */
+    logcabin(root) {
+      const centerFin = Math.max(1, parseInches(root.querySelector("#lc-center").value, 2.5));
+      const logFin = Math.max(0.5, parseInches(root.querySelector("#lc-log").value, 1.5));
+      const rounds = Math.max(1, Math.min(5, Math.round(parseInches(root.querySelector("#lc-rounds").value, 3))));
+      const blocks = Math.max(1, Math.round(parseInches(root.querySelector("#lc-blocks").value, 20)));
+      const wof = parseInches(root.querySelector("#lc-wof").value, 42);
+
+      const blockFin = centerFin + 2 * rounds * logFin;
+      const centerCut = centerFin + 0.5;
+      const logCutW = logFin + 0.5;
+
+      let lightLinearPerBlock = 0;
+      let darkLinearPerBlock = 0;
+      const roundDetails = [];
+
+      let curW = centerFin;
+      let curH = centerFin;
+      for (let r = 1; r <= rounds; r++) {
+        // Light 1 (top): matches curW
+        const l1 = curW + 0.5;
+        curH += logFin;
+        // Light 2 (right): matches new curH
+        const l2 = curH + 0.5;
+        curW += logFin;
+        // Dark 1 (bottom): matches new curW
+        const d1 = curW + 0.5;
+        curH += logFin;
+        // Dark 2 (left): matches new curH
+        const d2 = curH + 0.5;
+        curW += logFin;
+
+        lightLinearPerBlock += l1 + l2;
+        darkLinearPerBlock += d1 + d2;
+        roundDetails.push(`Round ${r}: Light (${formatFraction(l1)}, ${formatFraction(l2)}) &bull; Dark (${formatFraction(d1)}, ${formatFraction(d2)})`);
+      }
+
+      const centerPerWof = Math.max(1, Math.floor(wof / centerCut));
+      const centerInches = Math.ceil(blocks / centerPerWof) * centerCut;
+
+      // Add 10% sub-cutting strip end buffer
+      const lightStrips = Math.ceil((lightLinearPerBlock * blocks * 1.1) / (wof - 1));
+      const darkStrips = Math.ceil((darkLinearPerBlock * blocks * 1.1) / (wof - 1));
+      const lightInches = lightStrips * logCutW;
+      const darkInches = darkStrips * logCutW;
+
+      const svg = `
+        <svg viewBox="0 0 460 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Log Cabin block spiral construction diagram">
+          <rect x="155" y="20" width="150" height="150" fill="#2C4C7E" stroke="#1B2537" stroke-width="2"/>
+          <polygon points="155,20 305,20 278,47 182,143 155,170" fill="#FAF7F2"/>
+          <rect x="180" y="45" width="100" height="100" fill="#2C4C7E" opacity="0.85" stroke="#1B2537" stroke-width="1.4"/>
+          <polygon points="180,45 280,45 256,69 204,121 180,145" fill="#F1ECE4"/>
+          <rect x="208" y="73" width="44" height="44" fill="#B64B2B" stroke="#1B2537" stroke-width="1.8"/>
+          <text x="230" y="185" text-anchor="middle" font-size="11" font-weight="700" fill="#1B2537">Finishes ${formatFraction(blockFin)} &times; ${formatFraction(blockFin)} (${rounds} Rounds around ${formatFraction(centerFin)} Hearth)</text>
+        </svg>`;
+
+      return {
+        heroLabel: `Finished Log Cabin Block Size (${blocks} Blocks)`,
+        heroValue: `${formatFraction(blockFin)} × ${formatFraction(blockFin)}`,
+        heroSub: `Light Strips: ${formatYardsEighths(lightInches)} (${lightStrips} WOF) | Dark Strips: ${formatYardsEighths(darkInches)} (${darkStrips} WOF)`,
+        metrics: [
+          { key: "Center Hearth Squares", val: `${blocks} sq @ ${formatFraction(centerCut)} (${formatYardsEighths(centerInches)})` },
+          { key: "Cut Log Strip Width", val: `${formatFraction(logCutW)} wide` },
+          { key: "Light Fabrics Total", val: `${formatYardsEighths(lightInches)} (${lightStrips} strips)` },
+          { key: "Dark Fabrics Total", val: `${formatYardsEighths(darkInches)} (${darkStrips} strips)` }
+        ],
+        diagramTitle: "Traditional Light / Dark Diagonal Split Log Cabin",
+        svg,
+        steps: [
+          `Cut <strong>${blocks} center chimney squares</strong> at <strong>${formatFraction(centerCut)} × ${formatFraction(centerCut)}</strong> (Buy <strong>${formatYardsEighths(centerInches)}</strong>).`,
+          `Cut <strong>${lightStrips} Light WOF strips</strong> (${formatYardsEighths(lightInches)}) and <strong>${darkStrips} Dark WOF strips</strong> (${formatYardsEighths(darkInches)}) all measuring <strong>${formatFraction(logCutW)} wide</strong>.`,
+          `Piece clockwise around the center square (${roundDetails.join(" | ")}), squaring after each round so every block trims to <strong>${formatFraction(blockFin + 0.5)}</strong> unfinished.`
+        ],
+        chains: [
+          { label: `Arrange ${formatFraction(blockFin)} Blocks on a Bed →`, href: `/quilt-size-block-calculator/?b=${encodeURIComponent(blockFin)}` }
+        ],
+        saveSummary: `Log Cabin (${blocks} blocks @ ${formatFraction(blockFin)} finished, ${rounds} rounds): Hearth ${formatYardsEighths(centerInches)}, Light ${formatYardsEighths(lightInches)}, Dark ${formatYardsEighths(darkInches)}`
+      };
     }
   };
 

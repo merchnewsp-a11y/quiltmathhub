@@ -6,8 +6,10 @@ import { SITE_CONFIG } from "./src/config.mjs";
 import { renderLayout, renderAdSlot, buildFaqSchema, escapeHtml } from "./src/layout.mjs";
 import { CALCULATORS_PART1 } from "./src/data/calculators-part1.mjs";
 import { CALCULATORS_PART2 } from "./src/data/calculators-part2.mjs";
+import { CALCULATORS_PART3 } from "./src/data/calculators-part3.mjs";
 import { GUIDES_PART1 } from "./src/data/guides-part1.mjs";
 import { GUIDES_PART2 } from "./src/data/guides-part2.mjs";
+import { GUIDES_PART3 } from "./src/data/guides-part3.mjs";
 import { LEGAL_PAGES } from "./src/data/legal-pages.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -15,8 +17,8 @@ const DIST_DIR = path.join(__dirname, "dist");
 const ASSETS_SRC = path.join(__dirname, "src", "assets");
 const ASSETS_DEST = path.join(DIST_DIR, "assets");
 
-const ALL_CALCULATORS = [...CALCULATORS_PART1, ...CALCULATORS_PART2];
-const ALL_GUIDES = [...GUIDES_PART1, ...GUIDES_PART2];
+const ALL_CALCULATORS = [...CALCULATORS_PART1, ...CALCULATORS_PART2, ...CALCULATORS_PART3];
+const ALL_GUIDES = [...GUIDES_PART1, ...GUIDES_PART2, ...GUIDES_PART3];
 
 const CALC_MAP = new Map(ALL_CALCULATORS.map((c) => [c.slug, c]));
 const GUIDE_MAP = new Map(ALL_GUIDES.map((g) => [g.slug, g]));
@@ -134,7 +136,7 @@ function buildHomePage() {
       <div class="container">
         <div class="section__head">
           <div>
-            <h2>10 Free Interactive US Quilting Calculators</h2>
+            <h2>15 Free Interactive US Quilting Calculators</h2>
             <p class="section__sub">Every tool computes live as you type, draws an SVG cutting layout diagram, and lets you save yardage to your browser's Cutting List.</p>
           </div>
           <a class="btn btn--secondary btn--sm" href="/calculators/">View Full Directory</a>
@@ -183,10 +185,10 @@ function buildHomePage() {
       <div class="container">
         <div class="section__head">
           <div>
-            <h2>Printable Cutting Charts &amp; Step-by-Step Quilt Math Guides</h2>
-            <p class="section__sub">Deep-dive reference tables for batch-cutting triangles, translating pre-cut bundle names, calibrating your scant 1/4-inch seam, and pricing custom quilts.</p>
+            <h2>18 Printable Cutting Charts &amp; Step-by-Step Quilt Math Guides</h2>
+            <p class="section__sub">Deep-dive reference tables for batch-cutting triangles, on-point setting triangles, T-shirt quilts, pre-cut bundles, and pricing custom quilts.</p>
           </div>
-          <a class="btn btn--secondary btn--sm" href="/guides/">Browse All 12 Guides</a>
+          <a class="btn btn--secondary btn--sm" href="/guides/">Browse All 18 Guides</a>
         </div>
         <div class="tool-grid">
           ${guideCards}
@@ -217,9 +219,9 @@ function buildHomePage() {
   writePage(
     "/",
     renderLayout({
-      title: "Quilt Math Hub – Free US Quilting Calculators & Printable Yardage Charts",
+      title: "Quilt Math Hub – 15 Free US Quilting Calculators & Printable Yardage Charts",
       description:
-        "Free US quilting calculators with live SVG cutting diagrams. Calculate quilt backing (42\" & 108\" wideback), binding, HSTs (2, 4 & 8-at-a-time), borders, and Fat Quarters.",
+        "15 free US quilting calculators with live SVG cutting diagrams. Calculate quilt backing (42\" & 108\" wideback), binding, HSTs, On-Point triangles, T-shirt & Rag quilts.",
       canonicalPath: "/",
       schemas,
       bodyHtml
@@ -228,7 +230,7 @@ function buildHomePage() {
 }
 
 /* --------------------------------------------------------------------------
-   2. Build Calculators Hub (/calculators/) & All 10 Calculator Pages
+   2. Build Calculators Hub (/calculators/) & All 15 Calculator Pages
    -------------------------------------------------------------------------- */
 function buildCalculatorPages() {
   const cards = ALL_CALCULATORS.map(
@@ -246,9 +248,9 @@ function buildCalculatorPages() {
   writePage(
     "/calculators/",
     renderLayout({
-      title: "All Free Quilting Calculators & Yardage Planners | Quilt Math Hub",
+      title: "All 15 Free Quilting Calculators & Yardage Planners | Quilt Math Hub",
       description:
-        "Browse all 10 free US imperial quilting calculators: backing, straight & bias binding, 2/4/8-at-a-time HSTs, flying geese, sashing, borders, Fat Quarters, and pricing.",
+        "Browse all 15 free US imperial quilting calculators: backing, straight & bias binding, 2/4/8-at-a-time HSTs, On-Point triangles, T-Shirt quilts, Rag quilts, and pricing.",
       canonicalPath: "/calculators/",
       activeNav: "calculators",
       breadcrumbs: [
@@ -258,7 +260,7 @@ function buildCalculatorPages() {
       bodyHtml: `
         <section class="section" style="padding-top:1rem;">
           <div class="container">
-            <h1>All US Quilting Calculators &amp; Studio Tools</h1>
+            <h1>All 15 US Quilting Calculators &amp; Studio Tools</h1>
             <p class="hero__lead">Select any calculator below to compute shop-ready 1/8-yard cuts, view live SVG seam and cutting layouts, and print clean tableside worksheets.</p>
             <div class="tool-grid">${cards}</div>
           </div>
@@ -278,6 +280,8 @@ function buildCalculatorPages() {
       .filter(Boolean)
       .map((g) => `<li><a href="/guides/${g.slug}/">${escapeHtml(g.shortTitle)}</a></li>`)
       .join("");
+
+    const pinUrl = `https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(`${SITE_CONFIG.siteUrl}/${calc.slug}/`)}&media=${encodeURIComponent(`${SITE_CONFIG.siteUrl}/assets/pins/${calc.slug}.png`)}&description=${encodeURIComponent(`${calc.seoTitle} — ${calc.metaDescription}`)}`;
 
     const bodyHtml = `
       <div class="container">
@@ -335,8 +339,9 @@ function buildCalculatorPages() {
 
             <div class="result-actions no-print">
               <button type="button" class="btn btn--primary btn--sm" id="btn-save-project">Save to Cutting List</button>
-              <button type="button" class="btn btn--secondary btn--sm" id="btn-print-sheet">Print / Save PDF Worksheet</button>
+              <button type="button" class="btn btn--secondary btn--sm" id="btn-print-sheet">Print / PDF Worksheet</button>
               <button type="button" class="btn btn--secondary btn--sm" id="btn-copy-summary">Copy Summary</button>
+              <a class="btn btn--chambray btn--sm" href="${pinUrl}" target="_blank" rel="noopener noreferrer">Pin Cheat Sheet</a>
             </div>
             <div class="chain-links no-print" id="res-chains"></div>
           </div>

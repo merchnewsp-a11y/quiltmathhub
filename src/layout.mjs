@@ -202,7 +202,7 @@ export function renderLayout({
               ${calcMenuLinks}
             </div>
             <div class="nav-dropdown__footer">
-              <a href="/calculators/">Browse all 10 US quilting calculators &amp; studio tools &rarr;</a>
+              <a href="/calculators/">Browse all 15 US quilting calculators &amp; studio tools &rarr;</a>
             </div>
           </div>
         </div>

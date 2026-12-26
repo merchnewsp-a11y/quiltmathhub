@@ -36,6 +36,11 @@ export const SITE_CONFIG = {
     { slug: "fabric-cutting-calculator", shortTitle: "Piece Yield & Strip Cutting", badge: "Waste Optimizer" },
     { slug: "flying-geese-calculator", shortTitle: "No-Waste Flying Geese", badge: "4-at-a-Time" },
     { slug: "quilt-pricing-cost-calculator", shortTitle: "Quilt Cost & Longarm Pricing", badge: "Etsy & Custom" },
-    { slug: "quilt-block-palette-planner", shortTitle: "Interactive Block & Color Planner", badge: "Visual Studio" }
+    { slug: "quilt-block-palette-planner", shortTitle: "Interactive Block & Color Planner", badge: "Visual Studio" },
+    { slug: "on-point-quilt-calculator", shortTitle: "On-Point & Setting Triangles", badge: "Diagonal Set" },
+    { slug: "t-shirt-quilt-calculator", shortTitle: "T-Shirt Quilt & SF101 Stabilizer", badge: "Memory Quilts" },
+    { slug: "rag-quilt-calculator", shortTitle: "Flannel Rag Quilt & Fringe", badge: "3-Layer Math" },
+    { slug: "hexagon-quilt-calculator", shortTitle: "Hexagon & EPP Yardage", badge: "Honeycomb" },
+    { slug: "log-cabin-quilt-calculator", shortTitle: "Log Cabin Strip & Log Lengths", badge: "Jelly Roll Ready" }
   ]
 };
