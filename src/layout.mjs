@@ -148,6 +148,7 @@ export function renderLayout({
   <meta name="twitter:image" content="${escapeHtml(fullOgImage)}">
 
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="${escapeHtml(SITE_CONFIG.brandName)} RSS Feed" href="${SITE_CONFIG.siteUrl}/feed.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -203,7 +204,7 @@ export function renderLayout({
               ${calcMenuLinks}
             </div>
             <div class="nav-dropdown__footer">
-              <a href="/calculators/">Browse all 15 US quilting calculators &amp; studio tools &rarr;</a>
+              <a href="/calculators/">Browse all 20 US quilting calculators &amp; bed planners &rarr;</a>
             </div>
           </div>
         </div>
@@ -243,19 +244,21 @@ export function renderLayout({
           <li><a href="/quilt-backing-calculator/">Quilt Backing &amp; 108&quot; Wideback</a></li>
           <li><a href="/quilt-binding-calculator/">Straight &amp; Continuous Bias Binding</a></li>
           <li><a href="/hst-calculator/">HST (2, 4 &amp; 8-at-a-Time) &amp; QST</a></li>
-          <li><a href="/quilt-border-sashing-calculator/">Borders, Sashing &amp; Cornerstones</a></li>
-          <li><a href="/quilt-size-block-calculator/">Block-to-Bed Size &amp; Mattress Drop</a></li>
+          <li><a href="/on-point-quilt-calculator/">On-Point &amp; Setting Triangles</a></li>
+          <li><a href="/queen-quilt-yardage-calculator/">Queen Quilt Complete Yardage</a></li>
+          <li><a href="/king-quilt-yardage-calculator/">King &amp; Cal King Quilt Yardage</a></li>
         </ul>
       </div>
 
       <div>
-        <h2 class="site-footer__heading">More Tools &amp; Charts</h2>
+        <h2 class="site-footer__heading">Specialty &amp; Pre-Cut Tools</h2>
         <ul class="site-footer__links">
+          <li><a href="/t-shirt-quilt-calculator/">T-Shirt Quilt &amp; SF101 Interfacing</a></li>
+          <li><a href="/rag-quilt-calculator/">Flannel Rag Quilt &amp; Fringe</a></li>
           <li><a href="/precut-yardage-converter/">Fat Quarter &amp; Pre-Cut Converter</a></li>
-          <li><a href="/fabric-cutting-calculator/">Fabric Piece Yield Optimizer</a></li>
           <li><a href="/flying-geese-calculator/">No-Waste 4-at-a-Time Flying Geese</a></li>
-          <li><a href="/quilt-pricing-cost-calculator/">Quilt Pricing &amp; Longarm Cost</a></li>
-          <li><a href="/guides/standard-quilt-sizes-chart/">US Standard Quilt Sizes Chart</a></li>
+          <li><a href="/log-cabin-quilt-calculator/">Log Cabin Block Strip Lengths</a></li>
+          <li><a href="/quilt-math-index/">Complete A–Z Tools &amp; Charts Index</a></li>
         </ul>
       </div>
 
@@ -267,7 +270,7 @@ export function renderLayout({
           <li><a href="/contact/">Contact Us</a></li>
           <li><a href="/privacy-policy/">Privacy Policy (US CCPA &amp; Cookies)</a></li>
           <li><a href="/terms-of-service/">Terms of Service</a></li>
-          <li><a href="/sitemap.xml">XML Sitemap</a></li>
+          <li><a href="/feed.xml">RSS Feed</a> &bull; <a href="/sitemap.xml">XML Sitemap</a></li>
         </ul>
       </div>
     </div>

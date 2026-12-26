@@ -1392,6 +1392,102 @@
         ],
         saveSummary: `Log Cabin (${blocks} blocks @ ${formatFraction(blockFin)} finished, ${rounds} rounds): Hearth ${formatYardsEighths(centerInches)}, Light ${formatYardsEighths(lightInches)}, Dark ${formatYardsEighths(darkInches)}`
       };
+    },
+
+    /* ==== 16-20. WHOLE-QUILT ALL-IN-ONE SHOPPING LIST ENGINE ==== */
+    wholequilt(root) {
+      const w = Math.max(18, parseInches(root.querySelector("#wq-w").value, 90));
+      const l = Math.max(18, parseInches(root.querySelector("#wq-l").value, 96));
+      const borderFin = parseInches(root.querySelector("#wq-border").value, 4);
+      const style = root.querySelector("#wq-style").value; // "simple", "star", "scrappy"
+      const backWof = parseInches(root.querySelector("#wq-backwof").value, 42);
+      const bindW = parseInches(root.querySelector("#wq-bind").value, 2.5);
+      const price = parseInches(root.querySelector("#wq-price").value, 12.75);
+
+      const centerW = Math.max(12, w - borderFin * 2);
+      const centerL = Math.max(12, l - borderFin * 2);
+      const centerArea = centerW * centerL;
+
+      // Piecing seam/trim waste factor by complexity
+      const wasteFactor = style === "star" ? 1.44 : style === "scrappy" ? 1.38 : 1.28;
+      const bgRatio = style === "star" ? 0.52 : style === "scrappy" ? 0.40 : 0.45;
+      const featRatio = 1 - bgRatio;
+
+      const bgInches = ((centerArea * bgRatio * wasteFactor) / 1512) * 36;
+      const featInches = ((centerArea * featRatio * wasteFactor) / 1512) * 36;
+
+      // Border (42" WOF)
+      let borderInches = 0;
+      let borderStrips = 0;
+      if (borderFin > 0) {
+        const bCut = borderFin + 0.5;
+        const bLinear = 2 * (centerL + 0.5) + 2 * (w + 0.5);
+        borderStrips = Math.ceil(bLinear / 40.5);
+        borderInches = borderStrips * bCut;
+      }
+
+      // Backing (+4" per side = +8")
+      const backReqW = w + 8;
+      const backReqL = l + 8;
+      const effBackWof = Math.max(20, backWof - 1);
+      const vPanels = backReqW <= backWof ? 1 : Math.ceil((backReqW - 1) / effBackWof);
+      const hPanels = backReqL <= backWof ? 1 : Math.ceil((backReqL - 1) / effBackWof);
+      const backInches = Math.min(vPanels * backReqL, hPanels * backReqW);
+      const backLayout = hPanels * backReqW < vPanels * backReqL ? `${hPanels} horiz. panel(s)` : `${vPanels} vert. panel(s)`;
+
+      // Binding
+      const perim = (w + l) * 2 + 12;
+      const bindStrips = Math.ceil(perim / (42 - bindW));
+      const bindInches = bindStrips * bindW;
+
+      // Total 42" cotton + backing cost
+      const topTotalYd = ceilYardsEighthsDecimal(bgInches) + ceilYardsEighthsDecimal(featInches) + ceilYardsEighthsDecimal(borderInches) + ceilYardsEighthsDecimal(bindInches);
+      const backPricePerYd = backWof >= 100 ? price * 1.55 : price;
+      const estFabricDollars = topTotalYd * price + ceilYardsEighthsDecimal(backInches) * backPricePerYd;
+
+      // Recommended packaged batting label
+      let battingPkg = "King (120″ × 120″)";
+      if (backReqW <= 45 && backReqL <= 60) battingPkg = "Crib (45″ × 60″)";
+      else if (backReqW <= 72 && backReqL <= 90) battingPkg = "Twin (72″ × 90″)";
+      else if (backReqW <= 81 && backReqL <= 96) battingPkg = "Full (81″ × 96″)";
+      else if (backReqW <= 90 && backReqL <= 108) battingPkg = "Queen (90″ × 108″)";
+
+      const svg = `
+        <svg viewBox="0 0 460 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Complete whole-quilt layers shopping blueprint">
+          <rect x="125" y="12" width="210" height="175" rx="5" fill="#E8EEF7" stroke="#2C4C7E" stroke-width="1.8" stroke-dasharray="5 3"/>
+          <rect x="140" y="25" width="180" height="149" fill="${borderFin > 0 ? "#2C4C7E" : "#FAF7F2"}" stroke="#1B2537" stroke-width="2"/>
+          <rect x="154" y="39" width="152" height="121" fill="#FAF7F2" stroke="#B64B2B" stroke-width="2"/>
+          <text x="230" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#1B2537">Finished Top: ${formatFraction(w)} &times; ${formatFraction(l)}</text>
+          <text x="230" y="112" text-anchor="middle" font-size="11" fill="#B64B2B">Center: ${formatFraction(centerW)} &times; ${formatFraction(centerL)}</text>
+          <text x="230" y="130" text-anchor="middle" font-size="11" fill="#2C4C7E">Backing/Batting: ${formatFraction(backReqW)} &times; ${formatFraction(backReqL)}</text>
+          <text x="230" y="199" text-anchor="middle" font-size="11" font-weight="700" fill="#1B2537">Complete 5-Part Fabric Shopping List &bull; Est. Fabric Budget: ${formatUSD(estFabricDollars)}</text>
+        </svg>`;
+
+      return {
+        heroLabel: `Complete Quilt Shop Fabric List (${formatFraction(w)} × ${formatFraction(l)})`,
+        heroValue: `${formatYardsEighths(bgInches + featInches + borderInches + bindInches)} Top/Bind + ${formatYardsEighths(backInches)} Back`,
+        heroSub: `Est. Total Fabric Cost: ${formatUSD(estFabricDollars)} | Min. Packaged Batting: ${battingPkg}`,
+        metrics: [
+          { key: "Background Cotton (42″ WOF)", val: formatYardsEighths(bgInches) },
+          { key: "Feature / Print Cotton (42″ WOF)", val: formatYardsEighths(featInches) },
+          { key: `Outer Border (${borderFin > 0 ? borderStrips + " strips" : "None"})`, val: borderFin > 0 ? formatYardsEighths(borderInches) : "0 yd" },
+          { key: `Backing (${formatFraction(backWof)} WOF) + Binding`, val: `${formatYardsEighths(backInches)} + ${formatYardsEighths(bindInches)}` }
+        ],
+        diagramTitle: "Whole-Quilt Cutaway Blueprint (Center + Border + +8″ Backing Overhang)",
+        svg,
+        steps: [
+          `<strong>Quilt Top Patchwork (${formatFraction(centerW)} × ${formatFraction(centerL)} center):</strong> Buy <strong>${formatYardsEighths(bgInches)}</strong> of Background cotton and <strong>${formatYardsEighths(featInches)}</strong> of Feature prints (or equivalent Fat Quarters).`,
+          borderFin > 0
+            ? `<strong>Outer Border (${formatFraction(borderFin)} finished):</strong> Buy <strong>${formatYardsEighths(borderInches)}</strong> and slice ${borderStrips} WOF strips at ${formatFraction(borderFin + 0.5)} wide.`
+            : `<strong>Outer Border:</strong> None selected—patchwork extends full ${formatFraction(w)} × ${formatFraction(l)}.`,
+          `<strong>Finishing Sandwich:</strong> Buy <strong>${formatYardsEighths(backInches)}</strong> of ${formatFraction(backWof)} backing (${backLayout}), a <strong>${battingPkg}</strong> batting (min. ${formatFraction(backReqW)} × ${formatFraction(backReqL)}), and <strong>${formatYardsEighths(bindInches)}</strong> for ${bindStrips} binding strips @ ${formatFraction(bindW)}.`
+        ],
+        chains: [
+          { label: `Fine-Tune Seam Direction in Backing Tool →`, href: `/quilt-backing-calculator/?w=${encodeURIComponent(w)}&l=${encodeURIComponent(l)}` },
+          { label: `Estimate Longarm Quilting Fee →`, href: `/quilt-pricing-cost-calculator/?w=${encodeURIComponent(w)}&l=${encodeURIComponent(l)}` }
+        ],
+        saveSummary: `Whole Quilt Shopping List (${formatFraction(w)}×${formatFraction(l)}): Bg ${formatYardsEighths(bgInches)}, Prints ${formatYardsEighths(featInches)}, Border ${formatYardsEighths(borderInches)}, Backing ${formatYardsEighths(backInches)} (${formatFraction(backWof)} WOF), Binding ${formatYardsEighths(bindInches)}`
+      };
     }
   };
 
@@ -1592,10 +1688,31 @@
     });
   }
 
+  function initQuickFilter() {
+    const input = document.getElementById("qmh-quick-search");
+    if (!input) return;
+    const cards = Array.from(document.querySelectorAll(".tool-card"));
+    const countEl = document.getElementById("qmh-search-count");
+
+    input.addEventListener("input", () => {
+      const q = input.value.trim().toLowerCase();
+      let shown = 0;
+      cards.forEach((card) => {
+        const match = !q || card.textContent.toLowerCase().includes(q);
+        card.style.display = match ? "" : "none";
+        if (match) shown++;
+      });
+      if (countEl) {
+        countEl.textContent = q ? `Showing ${shown} matching tool(s) & chart(s)` : "";
+      }
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initHeaderNav();
     initCalculatorWorkbench();
     initSavedProjectsPage();
     initContactForm();
+    initQuickFilter();
   });
 })();

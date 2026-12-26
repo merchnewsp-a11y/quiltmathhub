@@ -42,6 +42,11 @@ export const SITE_CONFIG = {
     { slug: "t-shirt-quilt-calculator", shortTitle: "T-Shirt Quilt & SF101 Stabilizer", badge: "Memory Quilts" },
     { slug: "rag-quilt-calculator", shortTitle: "Flannel Rag Quilt & Fringe", badge: "3-Layer Math" },
     { slug: "hexagon-quilt-calculator", shortTitle: "Hexagon & EPP Yardage", badge: "Honeycomb" },
-    { slug: "log-cabin-quilt-calculator", shortTitle: "Log Cabin Strip & Log Lengths", badge: "Jelly Roll Ready" }
+    { slug: "log-cabin-quilt-calculator", shortTitle: "Log Cabin Strip & Log Lengths", badge: "Jelly Roll Ready" },
+    { slug: "queen-quilt-yardage-calculator", shortTitle: "Queen Quilt Complete Yardage", badge: "Full Shopping List" },
+    { slug: "king-quilt-yardage-calculator", shortTitle: "King & Cal King Quilt Yardage", badge: "Full Shopping List" },
+    { slug: "twin-quilt-yardage-calculator", shortTitle: "Twin & Dorm XL Quilt Yardage", badge: "Full Shopping List" },
+    { slug: "throw-quilt-yardage-calculator", shortTitle: "Throw & Lap Quilt Yardage", badge: "Full Shopping List" },
+    { slug: "baby-crib-quilt-yardage-calculator", shortTitle: "Baby & Crib Quilt Yardage", badge: "Full Shopping List" }
   ]
 };

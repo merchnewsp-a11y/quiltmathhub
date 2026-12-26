@@ -7,9 +7,11 @@ import { renderLayout, renderAdSlot, buildFaqSchema, escapeHtml } from "./src/la
 import { CALCULATORS_PART1 } from "./src/data/calculators-part1.mjs";
 import { CALCULATORS_PART2 } from "./src/data/calculators-part2.mjs";
 import { CALCULATORS_PART3 } from "./src/data/calculators-part3.mjs";
+import { CALCULATORS_PART4 } from "./src/data/calculators-part4.mjs";
 import { GUIDES_PART1 } from "./src/data/guides-part1.mjs";
 import { GUIDES_PART2 } from "./src/data/guides-part2.mjs";
 import { GUIDES_PART3 } from "./src/data/guides-part3.mjs";
+import { GUIDES_PART4 } from "./src/data/guides-part4.mjs";
 import { LEGAL_PAGES } from "./src/data/legal-pages.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -17,8 +19,8 @@ const DIST_DIR = path.join(__dirname, "dist");
 const ASSETS_SRC = path.join(__dirname, "src", "assets");
 const ASSETS_DEST = path.join(DIST_DIR, "assets");
 
-const ALL_CALCULATORS = [...CALCULATORS_PART1, ...CALCULATORS_PART2, ...CALCULATORS_PART3];
-const ALL_GUIDES = [...GUIDES_PART1, ...GUIDES_PART2, ...GUIDES_PART3];
+const ALL_CALCULATORS = [...CALCULATORS_PART1, ...CALCULATORS_PART2, ...CALCULATORS_PART3, ...CALCULATORS_PART4];
+const ALL_GUIDES = [...GUIDES_PART1, ...GUIDES_PART2, ...GUIDES_PART3, ...GUIDES_PART4];
 
 const CALC_MAP = new Map(ALL_CALCULATORS.map((c) => [c.slug, c]));
 const GUIDE_MAP = new Map(ALL_GUIDES.map((g) => [g.slug, g]));
@@ -48,14 +50,61 @@ function copyDirRecursive(src, dest) {
     const s = path.join(src, entry.name);
     const d = path.join(dest, entry.name);
     if (entry.isDirectory()) copyDirRecursive(s, d);
-    else fs.copySync ? fs.copyFileSync(s, d) : fs.copyFileSync(s, d);
+    else fs.copyFileSync(s, d);
   }
+}
+
+function slugifyAnchor(text) {
+  return String(text)
+    .replace(/<[^>]+>/g, "")
+    .replace(/&[a-z0-9#]+;/gi, " ")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 56);
+}
+
+function injectHeadingIdsAndToc(rawHtml = "", hasFaqs = false) {
+  const tocItems = [];
+  const used = new Set();
+  const updatedHtml = rawHtml.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, inner) => {
+    const cleanLabel = inner.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&quot;/g, '"').trim();
+    let id = slugifyAnchor(cleanLabel) || "section";
+    if (used.has(id)) id = `${id}-${used.size + 1}`;
+    used.add(id);
+    tocItems.push({ id, label: cleanLabel });
+    return `<h2 id="${id}">${inner}</h2>`;
+  });
+
+  if (hasFaqs) {
+    tocItems.push({ id: "frequently-asked-questions", label: "Frequently Asked Questions" });
+  }
+
+  if (tocItems.length < 2) return updatedHtml;
+
+  const tocNav = `
+    <nav class="toc-box no-print" aria-label="On This Page">
+      <span class="toc-box__title">On This Page (Quick Jump)</span>
+      <ul class="toc-box__links">
+        ${tocItems.map((t) => `<li><a href="#${t.id}">${escapeHtml(t.label)}</a></li>`).join("")}
+      </ul>
+    </nav>`;
+
+  return tocNav + updatedHtml;
+}
+
+function renderQuickSearchBar(placeholder = "Filter tools & charts (e.g., 108 wideback, Queen, HST, SF101, Jelly Roll)...") {
+  return `
+    <div class="quick-search no-print">
+      <input type="search" id="qmh-quick-search" class="quick-search__input" placeholder="${escapeHtml(placeholder)}" aria-label="Search calculators and charts">
+      <span id="qmh-search-count" style="font-size:0.84rem;font-weight:600;color:var(--accent-terracotta);"></span>
+    </div>`;
 }
 
 function renderFaqsHtml(faqs = []) {
   if (!faqs.length) return "";
   return `
-    <h2>Frequently Asked Questions</h2>
+    <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
     <div class="faq-list">
       ${faqs
         .map(
@@ -136,11 +185,12 @@ function buildHomePage() {
       <div class="container">
         <div class="section__head">
           <div>
-            <h2>15 Free Interactive US Quilting Calculators</h2>
+            <h2>20 Free Interactive US Quilting Calculators &amp; Bed Planners</h2>
             <p class="section__sub">Every tool computes live as you type, draws an SVG cutting layout diagram, and lets you save yardage to your browser's Cutting List.</p>
           </div>
           <a class="btn btn--secondary btn--sm" href="/calculators/">View Full Directory</a>
         </div>
+        ${renderQuickSearchBar("Instant search across all 44 calculators & charts (try: Queen, 108, Magic 8, SF101, Rag, Charm)...")}
         <div class="tool-grid">
           ${toolCards}
         </div>
@@ -169,12 +219,12 @@ function buildHomePage() {
               </tr>
             </thead>
             <tbody>
-              <tr><td><strong>Baby / Crib</strong></td><td>36″ × 52″</td><td>44″ × 60″</td><td>2 1/2 yd</td><td>1 3/8 yd</td><td>3/8 yd (5 strips)</td></tr>
-              <tr><td><strong>Couch Throw</strong></td><td>60″ × 72″</td><td>68″ × 80″</td><td>3 7/8 yd</td><td>2 yd</td><td>1/2 yd (7 strips)</td></tr>
-              <tr><td><strong>Twin</strong></td><td>68″ × 86″</td><td>76″ × 94″</td><td>5 1/4 yd</td><td>2 1/4 yd</td><td>5/8 yd (9 strips)</td></tr>
-              <tr><td><strong>Full / Double</strong></td><td>84″ × 90″</td><td>92″ × 98″</td><td>7 3/4 yd</td><td>2 5/8 yd</td><td>3/4 yd (10 strips)</td></tr>
-              <tr><td><strong>Queen</strong></td><td>90″ × 95″</td><td>98″ × 103″</td><td>8 1/4 yd</td><td>2 7/8 yd</td><td>3/4 yd (10 strips)</td></tr>
-              <tr><td><strong>Eastern King</strong></td><td>108″ × 96″</td><td>116″ × 104″</td><td>8 3/4 yd</td><td>3 1/4 yd</td><td>7/8 yd (11 strips)</td></tr>
+              <tr><td><a href="/baby-crib-quilt-yardage-calculator/"><strong>Baby / Crib</strong></a></td><td>36″ × 52″</td><td>44″ × 60″</td><td>2 1/2 yd</td><td>1 3/8 yd</td><td>3/8 yd (5 strips)</td></tr>
+              <tr><td><a href="/throw-quilt-yardage-calculator/"><strong>Couch Throw</strong></a></td><td>60″ × 72″</td><td>68″ × 80″</td><td>3 7/8 yd</td><td>2 yd</td><td>1/2 yd (7 strips)</td></tr>
+              <tr><td><a href="/twin-quilt-yardage-calculator/"><strong>Twin</strong></a></td><td>68″ × 86″</td><td>76″ × 94″</td><td>5 1/4 yd</td><td>2 1/4 yd</td><td>5/8 yd (9 strips)</td></tr>
+              <tr><td><a href="/quilt-backing-calculator/"><strong>Full / Double</strong></a></td><td>84″ × 90″</td><td>92″ × 98″</td><td>7 3/4 yd</td><td>2 5/8 yd</td><td>3/4 yd (10 strips)</td></tr>
+              <tr><td><a href="/queen-quilt-yardage-calculator/"><strong>Queen</strong></a></td><td>90″ × 95″</td><td>98″ × 103″</td><td>8 1/4 yd</td><td>2 7/8 yd</td><td>3/4 yd (10 strips)</td></tr>
+              <tr><td><a href="/king-quilt-yardage-calculator/"><strong>Eastern King</strong></a></td><td>108″ × 96″</td><td>116″ × 104″</td><td>8 3/4 yd</td><td>3 1/4 yd</td><td>7/8 yd (11 strips)</td></tr>
             </tbody>
           </table>
         </div>
@@ -185,10 +235,10 @@ function buildHomePage() {
       <div class="container">
         <div class="section__head">
           <div>
-            <h2>18 Printable Cutting Charts &amp; Step-by-Step Quilt Math Guides</h2>
+            <h2>24 Printable Cutting Charts &amp; Step-by-Step Quilt Math Guides</h2>
             <p class="section__sub">Deep-dive reference tables for batch-cutting triangles, on-point setting triangles, T-shirt quilts, pre-cut bundles, and pricing custom quilts.</p>
           </div>
-          <a class="btn btn--secondary btn--sm" href="/guides/">Browse All 18 Guides</a>
+          <a class="btn btn--secondary btn--sm" href="/guides/">Browse All 24 Guides</a>
         </div>
         <div class="tool-grid">
           ${guideCards}
@@ -219,9 +269,9 @@ function buildHomePage() {
   writePage(
     "/",
     renderLayout({
-      title: "Quilt Math Hub – 15 Free US Quilting Calculators & Printable Yardage Charts",
+      title: "Quilt Math Hub – 20 Free US Quilting Calculators & Printable Yardage Charts",
       description:
-        "15 free US quilting calculators with live SVG cutting diagrams. Calculate quilt backing (42\" & 108\" wideback), binding, HSTs, On-Point triangles, T-shirt & Rag quilts.",
+        "20 free US quilting calculators with live SVG cutting diagrams. Calculate Queen, King & Throw yardage, 42\" & 108\" backing, binding, HSTs, On-Point & T-shirt quilts.",
       canonicalPath: "/",
       schemas,
       bodyHtml
@@ -230,7 +280,7 @@ function buildHomePage() {
 }
 
 /* --------------------------------------------------------------------------
-   2. Build Calculators Hub (/calculators/) & All 15 Calculator Pages
+   2. Build Calculators Hub (/calculators/) & All 20 Calculator Pages
    -------------------------------------------------------------------------- */
 function buildCalculatorPages() {
   const cards = ALL_CALCULATORS.map(
@@ -248,9 +298,9 @@ function buildCalculatorPages() {
   writePage(
     "/calculators/",
     renderLayout({
-      title: "All 15 Free Quilting Calculators & Yardage Planners | Quilt Math Hub",
+      title: "All 20 Free Quilting Calculators & Bed Yardage Planners | Quilt Math Hub",
       description:
-        "Browse all 15 free US imperial quilting calculators: backing, straight & bias binding, 2/4/8-at-a-time HSTs, On-Point triangles, T-Shirt quilts, Rag quilts, and pricing.",
+        "Browse all 20 free US imperial quilting calculators: Queen/King/Twin/Baby shopping lists, backing, binding, 2/4/8-at-a-time HSTs, On-Point triangles, T-Shirt & Rag quilts.",
       canonicalPath: "/calculators/",
       activeNav: "calculators",
       breadcrumbs: [
@@ -260,8 +310,9 @@ function buildCalculatorPages() {
       bodyHtml: `
         <section class="section" style="padding-top:1rem;">
           <div class="container">
-            <h1>All 15 US Quilting Calculators &amp; Studio Tools</h1>
+            <h1>All 20 US Quilting Calculators &amp; Bed Planners</h1>
             <p class="hero__lead">Select any calculator below to compute shop-ready 1/8-yard cuts, view live SVG seam and cutting layouts, and print clean tableside worksheets.</p>
+            ${renderQuickSearchBar("Filter calculators (e.g., Queen, Backing, Bias, HST, Flying Geese, T-Shirt, Rag)...")}
             <div class="tool-grid">${cards}</div>
           </div>
         </section>`
@@ -282,6 +333,7 @@ function buildCalculatorPages() {
       .join("");
 
     const pinUrl = `https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(`${SITE_CONFIG.siteUrl}/${calc.slug}/`)}&media=${encodeURIComponent(`${SITE_CONFIG.siteUrl}/assets/pins/${calc.slug}.png`)}&description=${encodeURIComponent(`${calc.seoTitle} — ${calc.metaDescription}`)}`;
+    const enrichedArticle = injectHeadingIdsAndToc(calc.articleHtml, Boolean(calc.faqs && calc.faqs.length));
 
     const bodyHtml = `
       <div class="container">
@@ -351,7 +403,7 @@ function buildCalculatorPages() {
 
         <div class="content-layout">
           <article class="prose">
-            ${calc.articleHtml}
+            ${enrichedArticle}
             ${renderAdSlot("inArticleMid")}
             ${renderFaqsHtml(calc.faqs)}
           </article>
@@ -409,7 +461,7 @@ function buildCalculatorPages() {
 }
 
 /* --------------------------------------------------------------------------
-   3. Build Guides Hub (/guides/) & All 12 Printable Guide Pages
+   3. Build Guides Hub (/guides/) & All 24 Printable Guide Pages
    -------------------------------------------------------------------------- */
 function buildGuidePages() {
   const cards = ALL_GUIDES.map(
@@ -430,9 +482,9 @@ function buildGuidePages() {
   writePage(
     "/guides/",
     renderLayout({
-      title: "Printable Quilting Charts, Cheat Sheets & Quilt Math Guides | Quilt Math Hub",
+      title: "24 Printable Quilting Charts, Cheat Sheets & Quilt Math Guides | Quilt Math Hub",
       description:
-        "12 free printable US quilting reference charts and step-by-step guides: standard bed quilt sizes, 42\" vs 108\" backing, HST 2/4/8-at-a-time, Flying Geese, and Fat Quarters.",
+        "24 free printable US quilting reference charts and step-by-step guides: Queen/King/Baby quilt sizes, 42\" vs 108\" backing, HST 2/4/8-at-a-time, Charm Packs & Layer Cakes.",
       canonicalPath: "/guides/",
       activeNav: "guides",
       breadcrumbs: [
@@ -442,8 +494,9 @@ function buildGuidePages() {
       bodyHtml: `
         <section class="section" style="padding-top:1rem;">
           <div class="container">
-            <h1>Printable US Quilting Charts &amp; Quilt Math Guides</h1>
+            <h1>24 Printable US Quilting Charts &amp; Quilt Math Guides</h1>
             <p class="hero__lead">Every reference guide includes verified American cutting tables formatted for 1-click US Letter printing right from your browser.</p>
+            ${renderQuickSearchBar("Filter charts & guides (e.g., Charm Pack, Layer Cake, Batting, Longarm, Scant 1/4)...")}
             <div class="tool-grid">${cards}</div>
           </div>
         </section>`
@@ -458,9 +511,11 @@ function buildGuidePages() {
       .join("");
 
     const otherGuides = ALL_GUIDES.filter((g) => g.slug !== guide.slug)
-      .slice(0, 5)
+      .slice(0, 6)
       .map((g) => `<li><a href="/guides/${g.slug}/">${escapeHtml(g.shortTitle)}</a></li>`)
       .join("");
+
+    const enrichedGuideHtml = injectHeadingIdsAndToc(guide.contentHtml, Boolean(guide.faqs && guide.faqs.length));
 
     const bodyHtml = `
       <div class="container">
@@ -484,7 +539,7 @@ function buildGuidePages() {
               <a class="btn btn--primary btn--sm" href="/${guide.primaryCalcSlug}/">Open Calculator &rarr;</a>
             </div>
 
-            ${guide.contentHtml}
+            ${enrichedGuideHtml}
             ${renderAdSlot("inArticleMid")}
             ${renderFaqsHtml(guide.faqs)}
 
@@ -633,10 +688,42 @@ function buildUtilityAndLegalPages() {
         </section>`
     })
   );
+
+  // Complete A-Z HTML Index Hub (1-click Googlebot crawl discovery to all 44 tools & charts)
+  const sortedCalcs = [...ALL_CALCULATORS].sort((a, b) => a.shortTitle.localeCompare(b.shortTitle));
+  const sortedGuides = [...ALL_GUIDES].sort((a, b) => a.shortTitle.localeCompare(b.shortTitle));
+  writePage(
+    "/quilt-math-index/",
+    renderLayout({
+      title: "Complete A–Z Index of US Quilting Calculators & Printable Charts | Quilt Math Hub",
+      description:
+        "One-page master directory of all 20 US imperial quilting calculators, whole-quilt bed shopping lists, and 24 printable cutting & yardage reference charts.",
+      canonicalPath: "/quilt-math-index/",
+      breadcrumbs: [
+        { label: "Home", path: "/" },
+        { label: "Complete A–Z Index", path: "/quilt-math-index/" }
+      ],
+      bodyHtml: `
+        <div class="container" style="padding-top:1rem;padding-bottom:3.5rem;">
+          <article class="prose">
+            <h1>Complete A–Z Index of Quilting Calculators &amp; Reference Charts</h1>
+            <p>Bookmark this one-glance sewing room directory to jump straight to any of our 20 interactive US yardage calculators or 24 printable reference tables.</p>
+            <h2>20 Interactive US Quilting Calculators &amp; Bed Planners</h2>
+            <ul>
+              ${sortedCalcs.map((c) => `<li><a href="/${c.slug}/"><strong>${escapeHtml(c.shortTitle)}</strong></a> — ${escapeHtml(c.metaDescription)}</li>`).join("")}
+            </ul>
+            <h2>24 Printable Cutting Charts &amp; Quilt Math Guides</h2>
+            <ul>
+              ${sortedGuides.map((g) => `<li><a href="/guides/${g.slug}/"><strong>${escapeHtml(g.shortTitle)}</strong></a> — ${escapeHtml(g.metaDescription)}</li>`).join("")}
+            </ul>
+          </article>
+        </div>`
+    })
+  );
 }
 
 /* --------------------------------------------------------------------------
-   5. Build sitemap.xml, robots.txt & ads.txt
+   5. Build sitemap.xml, feed.xml (RSS 2.0), robots.txt & ads.txt
    -------------------------------------------------------------------------- */
 function buildTechnicalFiles() {
   const indexablePaths = [
@@ -645,6 +732,7 @@ function buildTechnicalFiles() {
     ...ALL_CALCULATORS.map((c) => ({ path: `/${c.slug}/`, priority: "0.9", changefreq: "weekly" })),
     { path: "/guides/", priority: "0.8", changefreq: "weekly" },
     ...ALL_GUIDES.map((g) => ({ path: `/guides/${g.slug}/`, priority: "0.8", changefreq: "monthly" })),
+    { path: "/quilt-math-index/", priority: "0.7", changefreq: "weekly" },
     ...LEGAL_PAGES.map((p) => ({ path: `/${p.slug}/`, priority: "0.5", changefreq: "yearly" }))
   ];
 
@@ -663,6 +751,54 @@ ${indexablePaths
 </urlset>
 `;
   fs.writeFileSync(path.join(DIST_DIR, "sitemap.xml"), sitemapXml, "utf8");
+
+  // RSS 2.0 Feed (/feed.xml) with 1000x1500 PNG enclosures for Search Engine & Pinterest Auto-Publish
+  const rssItems = [
+    ...ALL_CALCULATORS.map((c) => ({
+      title: c.seoTitle,
+      link: `${SITE_CONFIG.siteUrl}/${c.slug}/`,
+      desc: c.metaDescription,
+      pinFile: `${c.slug}.png`
+    })),
+    ...ALL_GUIDES.map((g) => ({
+      title: g.seoTitle,
+      link: `${SITE_CONFIG.siteUrl}/guides/${g.slug}/`,
+      desc: g.metaDescription,
+      pinFile: `${g.slug}.png`
+    }))
+  ];
+
+  const pubRfc822 = "Sat, 26 Dec 2026 12:00:00 GMT";
+  const feedXml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>${escapeHtml(SITE_CONFIG.brandName)} – US Quilting Calculators &amp; Yardage Charts</title>
+    <link>${SITE_CONFIG.siteUrl}/</link>
+    <description>${escapeHtml(SITE_CONFIG.tagline)}</description>
+    <language>en-us</language>
+    <lastBuildDate>${pubRfc822}</lastBuildDate>
+    <atom:link href="${SITE_CONFIG.siteUrl}/feed.xml" rel="self" type="application/rss+xml"/>
+${rssItems
+  .map((item) => {
+    const pinDisk = path.join(DIST_DIR, "assets", "pins", item.pinFile);
+    const mediaUrl = fs.existsSync(pinDisk)
+      ? `${SITE_CONFIG.siteUrl}/assets/pins/${item.pinFile}`
+      : `${SITE_CONFIG.siteUrl}/assets/quilt-studio-hero.jpg`;
+    const mimeType = mediaUrl.endsWith(".png") ? "image/png" : "image/jpeg";
+    return `    <item>
+      <title>${escapeHtml(item.title)}</title>
+      <link>${escapeHtml(item.link)}</link>
+      <guid isPermaLink="true">${escapeHtml(item.link)}</guid>
+      <pubDate>${pubRfc822}</pubDate>
+      <description>${escapeHtml(item.desc)}</description>
+      <enclosure url="${escapeHtml(mediaUrl)}" length="120000" type="${mimeType}"/>
+    </item>`;
+  })
+  .join("\n")}
+  </channel>
+</rss>
+`;
+  fs.writeFileSync(path.join(DIST_DIR, "feed.xml"), feedXml, "utf8");
 
   const robotsTxt = `User-agent: *
 Allow: /
