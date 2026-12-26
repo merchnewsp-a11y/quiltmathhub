@@ -771,6 +771,10 @@ buildUtilityAndLegalPages();
 const sitemapCount = buildTechnicalFiles();
 const stats = validateBuild();
 
+const DOCS_DIR = path.join(__dirname, "docs");
+fs.rmSync(DOCS_DIR, { recursive: true, force: true });
+copyDirRecursive(DIST_DIR, DOCS_DIR);
+
 console.log(`✅ Built Quilt Math Hub (${SITE_CONFIG.siteUrl})`);
 console.log(`   • Static HTML Pages : ${stats.pageCount}`);
 console.log(`   • Sitemap.xml URLs  : ${sitemapCount}`);

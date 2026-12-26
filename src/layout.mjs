@@ -129,6 +129,7 @@ export function renderLayout({
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
+  ${SITE_CONFIG.googleSiteVerification ? `<meta name="google-site-verification" content="${escapeHtml(SITE_CONFIG.googleSiteVerification)}" />` : ""}
   ${noindex ? '<meta name="robots" content="noindex, nofollow">' : '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">'}
   <link rel="canonical" href="${escapeHtml(fullCanonical)}">
 
