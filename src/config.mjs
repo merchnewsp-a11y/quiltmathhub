@@ -25,6 +25,7 @@ export const SITE_CONFIG = {
   },
   ga4MeasurementId: "",
   googleSiteVerification: "s7vzUx-G_CGfCdK9vXak1WtxmHSZ7tVqCIuJ9tBk5Nk",
+  pinterestDomainVerify: "3407370f2650038c2f5bc21897ea6d99",
 
   navCalculators: [
     { slug: "quilt-backing-calculator", shortTitle: "Quilt Backing & Batting", badge: "Most Popular" },

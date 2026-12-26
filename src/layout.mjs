@@ -130,6 +130,7 @@ export function renderLayout({
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
   ${SITE_CONFIG.googleSiteVerification ? `<meta name="google-site-verification" content="${escapeHtml(SITE_CONFIG.googleSiteVerification)}" />` : ""}
+  ${SITE_CONFIG.pinterestDomainVerify ? `<meta name="p:domain_verify" content="${escapeHtml(SITE_CONFIG.pinterestDomainVerify)}"/>` : ""}
   ${noindex ? '<meta name="robots" content="noindex, nofollow">' : '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">'}
   <link rel="canonical" href="${escapeHtml(fullCanonical)}">
 
