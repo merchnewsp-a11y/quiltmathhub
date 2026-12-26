@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quilt Pricing Calculator – Longarm Cost Per Square Inch &amp; Etsy Price</title>
+  <meta name="description" content="Calculate custom handmade quilt pricing and US longarm quilting fees by cents per square inch. Factor materials, batting, hourly sewing labor, and studio margin.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://quiltmathhub.com/quilt-pricing-cost-calculator/">
+
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Quilt Math Hub">
+  <meta property="og:title" content="Quilt Pricing Calculator – Longarm Cost Per Square Inch &amp; Etsy Price">
+  <meta property="og:description" content="Calculate custom handmade quilt pricing and US longarm quilting fees by cents per square inch. Factor materials, batting, hourly sewing labor, and studio margin.">
+  <meta property="og:url" content="https://quiltmathhub.com/quilt-pricing-cost-calculator/">
+  <meta property="og:image" content="https://quiltmathhub.com/assets/quilt-studio-hero.jpg">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Quilt Pricing Calculator – Longarm Cost Per Square Inch &amp; Etsy Price">
+  <meta name="twitter:description" content="Calculate custom handmade quilt pricing and US longarm quilting fees by cents per square inch. Factor materials, batting, hourly sewing labor, and studio margin.">
+  <meta name="twitter:image" content="https://quiltmathhub.com/assets/quilt-studio-hero.jpg">
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1094716319421235" crossorigin="anonymous"></script>
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Quilt Pricing & Longarm Quilting Cost Calculator","url":"https://quiltmathhub.com/quilt-pricing-cost-calculator/","description":"Calculate custom handmade quilt pricing and US longarm quilting fees by cents per square inch. Factor materials, batting, hourly sewing labor, and studio margin.","applicationCategory":"DesignApplication","operatingSystem":"Any","inLanguage":"en-US","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do longarm quilters measure the quilt top or the larger backing to calculate square inches?","acceptedAnswer":{"@type":"Answer","text":"Standard US industry practice is to calculate square inches from the finished quilt TOP dimensions (Width × Length), not the 8-inch oversized backing—though most longarm studios enforce a $45 to $55 minimum machine-loading fee on small baby quilts or table runners."}},{"@type":"Question","name":"Why don't people just use '3 times materials cost' to price handmade quilts?","acceptedAnswer":{"@type":"Answer","text":"The '3× materials' shortcut fails badly on intricate patchwork! A complex Judy Niemeyer paper-pieced quilt or tiny 2-inch postage-stamp scrap quilt might use the same $160 of cotton as a giant fast-sewn 10-inch Layer Cake quilt, yet take 45 extra hours of skilled labor. Always separate materials from actual hours worked."}},{"@type":"Question","name":"How much extra do longarm studios charge to attach quilt binding?","acceptedAnswer":{"@type":"Answer","text":"Most longarm studios charge by the linear perimeter inch to attach binding: typically $0.10 to $0.15 per linear inch to machine-stitch binding to the front only, or $0.22 to $0.30 per linear inch for complete machine binding front-and-back (roughly $60 to $90 on a Throw quilt)."}},{"@type":"Question","name":"How much deposit should I collect on a custom T-shirt or memory quilt commission?","acceptedAnswer":{"@type":"Answer","text":"Always require a non-refundable 50% deposit (or 100% of materials + longarm fees, whichever is greater) alongside a written size and colorway sign-off before cutting into sentimental clothing or ordering custom yardage."}},{"@type":"Question","name":"Is batting cheaper to buy from my longarm quilter or bring myself?","acceptedAnswer":{"@type":"Answer","text":"Purchasing batting directly off your longarm quilter's commercial roll is very often the same price or cheaper than retail packaged batting—and ensures it is crease-free and verified to stitch cleanly on their specific machine tension."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://quiltmathhub.com/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://quiltmathhub.com/calculators/"},{"@type":"ListItem","position":3,"name":"Quilt Cost, Pricing & Longarm Calculator","item":"https://quiltmathhub.com/quilt-pricing-cost-calculator/"}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to calculator or main content</a>
+
+  <div class="print-only print-header">
+    <strong>Quilt Math Hub — Printable Cutting &amp; Yardage Worksheet</strong>
+    <span>https://quiltmathhub.com/quilt-pricing-cost-calculator/</span>
+  </div>
+
+  <header class="site-header no-print">
+    <div class="container site-header__inner">
+      <a class="brand" href="/" aria-label="Quilt Math Hub Home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="32" height="32" rx="6" fill="#FAF7F2" stroke="#1B2537" stroke-width="2"/>
+            <path d="M18 2L26 10L18 18L10 10L18 2Z" fill="#B64B2B"/>
+            <path d="M34 18L26 26L18 18L26 10L34 18Z" fill="#2C4C7E"/>
+            <path d="M18 34L10 26L18 18L26 26L18 34Z" fill="#B64B2B"/>
+            <path d="M2 18L10 10L18 18L10 26L2 18Z" fill="#2C4C7E"/>
+            <rect x="13" y="13" width="10" height="10" fill="#FAF7F2" stroke="#1B2537" stroke-width="1.5"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">Quilt Math Hub</span>
+          <span class="brand__sub">US Yardage &amp; Cutting Tools</span>
+        </span>
+      </a>
+
+      <button class="mobile-menu-btn" id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="mobile-menu-btn__label">Menu</span>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav class="site-nav" id="primary-navigation" aria-label="Primary Navigation">
+        <div class="nav-dropdown" id="calc-dropdown-wrap">
+          <button class="site-nav__link nav-dropdown__trigger is-active" id="calc-dropdown-btn" type="button" aria-expanded="false">
+            Calculators
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5"/></svg>
+          </button>
+          <div class="nav-dropdown__panel" id="calc-dropdown-panel">
+            <div class="nav-dropdown__grid">
+              
+      <a class="nav-dropdown__link" href="/quilt-backing-calculator/">
+        <span class="nav-dropdown__title">Quilt Backing &amp; Batting</span>
+        <span class="nav-dropdown__meta">Most Popular</span>
+      </a>
+      <a class="nav-dropdown__link" href="/quilt-binding-calculator/">
+        <span class="nav-dropdown__title">Straight &amp; Bias Binding</span>
+        <span class="nav-dropdown__meta">2.25&quot; &amp; 2.5&quot;</span>
+      </a>
+      <a class="nav-dropdown__link" href="/hst-calculator/">
+        <span class="nav-dropdown__title">HST &amp; QST Triangles</span>
+        <span class="nav-dropdown__meta">2, 4 &amp; 8-at-a-Time</span>
+      </a>
+      <a class="nav-dropdown__link" href="/quilt-border-sashing-calculator/">
+        <span class="nav-dropdown__title">Borders, Sashing &amp; Cornerstones</span>
+        <span class="nav-dropdown__meta">Butted &amp; Mitered</span>
+      </a>
+      <a class="nav-dropdown__link" href="/quilt-size-block-calculator/">
+        <span class="nav-dropdown__title">Block-to-Bed Size &amp; Drop</span>
+        <span class="nav-dropdown__meta">Crib to Cal King</span>
+      </a>
+      <a class="nav-dropdown__link" href="/precut-yardage-converter/">
+        <span class="nav-dropdown__title">Pre-Cut &amp; Fat Quarter Converter</span>
+        <span class="nav-dropdown__meta">FQ / Jelly / Charm</span>
+      </a>
+      <a class="nav-dropdown__link" href="/fabric-cutting-calculator/">
+        <span class="nav-dropdown__title">Piece Yield &amp; Strip Cutting</span>
+        <span class="nav-dropdown__meta">Waste Optimizer</span>
+      </a>
+      <a class="nav-dropdown__link" href="/flying-geese-calculator/">
+        <span class="nav-dropdown__title">No-Waste Flying Geese</span>
+        <span class="nav-dropdown__meta">4-at-a-Time</span>
+      </a>
+      <a class="nav-dropdown__link" href="/quilt-pricing-cost-calculator/">
+        <span class="nav-dropdown__title">Quilt Cost &amp; Longarm Pricing</span>
+        <span class="nav-dropdown__meta">Etsy &amp; Custom</span>
+      </a>
+      <a class="nav-dropdown__link" href="/quilt-block-palette-planner/">
+        <span class="nav-dropdown__title">Interactive Block &amp; Color Planner</span>
+        <span class="nav-dropdown__meta">Visual Studio</span>
+      </a>
+            </div>
+            <div class="nav-dropdown__footer">
+              <a href="/calculators/">Browse all 10 US quilting calculators &amp; studio tools &rarr;</a>
+            </div>
+          </div>
+        </div>
+        <a class="site-nav__link " href="/quilt-block-palette-planner/">Block Studio</a>
+        <a class="site-nav__link " href="/guides/">Charts &amp; Guides</a>
+        <a class="site-nav__link " href="/about/">How We Verify</a>
+        <a class="site-nav__saved " href="/saved-projects/" id="nav-saved-link">
+          <span>Cutting List</span>
+          <span class="saved-count-badge" id="saved-count-badge">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+  <nav class="breadcrumbs no-print" aria-label="Breadcrumb">
+    <ol class="breadcrumbs__list"><li class="breadcrumbs__item"><a href="/">Home</a></li><li class="breadcrumbs__item"><a href="/calculators/">Calculators</a></li><li class="breadcrumbs__item" aria-current="page">Quilt Cost, Pricing &amp; Longarm Calculator</li></ol>
+  </nav></div>
+    
+      <div class="container">
+        <div class="page-intro">
+          <h1>Quilt Pricing &amp; Longarm Quilting Cost Calculator</h1>
+          <p class="hero__lead" style="margin-bottom:0.5rem;">Whether you are budgeting for a professional longarm edge-to-edge pantograph or pricing a custom commission on Etsy, calculate exact square-inch quilting costs, materials, and fair retail margins.</p>
+          <div class="page-intro__meta">
+            <span>Units: <strong>US Imperial (Inches &amp; 1/8-Yard Steps)</strong></span>
+            <span>Formula Standard: <a href="/editorial-policy/">Verified 1/4″ Seam &amp; WOF Math</a></span>
+          </div>
+        </div>
+
+        <section class="workbench" data-calc-engine="pricing" aria-label="Quilt Cost, Pricing &amp; Longarm Calculator Interactive Workbench">
+          <div class="panel">
+            <div class="panel__head">
+              <h2 class="panel__title">1. Enter Your Measurements</h2>
+              <span style="font-size:0.78rem;color:var(--ink-muted);">Updates automatically</span>
+            </div>
+            <div class="preset-bar no-print" aria-label="Quick Size Presets">
+              
+      <button type="button" class="preset-chip" data-preset='{"pr-w":"36","pr-l":"52","pr-fab":"45","pr-bat":"16","pr-rate":"0.025","pr-hrs":"7","pr-wage":"22"}'>Baby Commission (36×52″)</button>
+      <button type="button" class="preset-chip is-active" data-preset='{"pr-w":"60","pr-l":"72","pr-fab":"95","pr-bat":"32","pr-rate":"0.025","pr-hrs":"14","pr-wage":"22"}'>Throw Quilt (60×72″)</button>
+      <button type="button" class="preset-chip" data-preset='{"pr-w":"90","pr-l":"95","pr-fab":"185","pr-bat":"52","pr-rate":"0.028","pr-hrs":"28","pr-wage":"24"}'>Queen Edge-to-Edge (90×95″)</button>
+      <button type="button" class="preset-chip" data-preset='{"pr-w":"90","pr-l":"95","pr-fab":"210","pr-bat":"58","pr-rate":"0.055","pr-hrs":"34","pr-wage":"25"}'>Queen Custom Heirloom</button>
+    
+            </div>
+            <div class="form-grid">
+              
+      <div class="field">
+        <label class="field__label" for="pr-w">Finished Quilt Width <span class="field__unit">in.</span></label>
+        <input class="field__input" id="pr-w" data-qparam="w" type="text" value="60" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label class="field__label" for="pr-l">Finished Quilt Length <span class="field__unit">in.</span></label>
+        <input class="field__input" id="pr-l" data-qparam="l" type="text" value="72" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label class="field__label" for="pr-fab">Top, Backing &amp; Binding Fabric <span class="field__unit">USD</span></label>
+        <input class="field__input" id="pr-fab" type="text" value="95" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label class="field__label" for="pr-bat">Batting, Thread &amp; Blades <span class="field__unit">USD</span></label>
+        <input class="field__input" id="pr-bat" type="text" value="32" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label class="field__label" for="pr-rate">Longarm Quilting Rate <span class="field__unit">USD / sq. in.</span></label>
+        <select class="field__select" id="pr-rate">
+          <option value="0">$0.00 (Quilted Yourself on Domestic Machine)</option>
+          <option value="0.02">$0.020 / sq. in. (Light Open Edge-to-Edge Pantograph)</option>
+          <option value="0.025" selected>$0.025 / sq. in. (US Average Medium E2E Pantograph)</option>
+          <option value="0.032">$0.032 / sq. in. (Dense Modern Edge-to-Edge)</option>
+          <option value="0.05">$0.050 / sq. in. (Semi-Custom Borders &amp; Blocks)</option>
+          <option value="0.08">$0.080 / sq. in. (Heirloom Custom Ruler &amp; Feather Work)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="field__label" for="pr-hrs">Cutting, Piecing &amp; Binding Time <span class="field__unit">hours</span></label>
+        <input class="field__input" id="pr-hrs" type="text" value="14" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label class="field__label" for="pr-wage">Your Hourly Sewing Rate <span class="field__unit">USD / hr</span></label>
+        <input class="field__input" id="pr-wage" type="text" value="22" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label class="field__label" for="pr-markup">Overhead, Etsy Fees &amp; Margin <span class="field__unit">%</span></label>
+        <input class="field__input" id="pr-markup" type="text" value="20" inputmode="decimal">
+      </div>
+    
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel__head">
+              <h2 class="panel__title">2. Yardage &amp; Cutting Plan</h2>
+              <span style="font-family:var(--font-mono);font-size:0.76rem;color:var(--accent-sage);font-weight:700;">1/8 YD SHOP ROUNDING</span>
+            </div>
+
+            <div class="result-hero" aria-live="polite">
+              <div>
+                <span class="result-hero__label" id="res-hero-label">Recommended Fabric to Buy</span>
+                <div class="result-hero__value" id="res-hero-value">—</div>
+                <div class="result-hero__sub" id="res-hero-sub">Calculating...</div>
+              </div>
+            </div>
+
+            <div class="metrics-list" id="res-metrics"></div>
+
+            <div class="diagram-stage">
+              <div class="diagram-stage__title">
+                <span id="res-diagram-title">Cutting &amp; Seam Blueprint</span>
+                <span>SVG Scale Preview</span>
+              </div>
+              <div id="res-diagram-svg"></div>
+            </div>
+
+            <div class="cutting-steps">
+              <div class="cutting-steps__title">Step-by-Step Rotary Cutting Plan</div>
+              <ol id="res-steps"></ol>
+            </div>
+
+            <div class="result-actions no-print">
+              <button type="button" class="btn btn--primary btn--sm" id="btn-save-project">Save to Cutting List</button>
+              <button type="button" class="btn btn--secondary btn--sm" id="btn-print-sheet">Print / Save PDF Worksheet</button>
+              <button type="button" class="btn btn--secondary btn--sm" id="btn-copy-summary">Copy Summary</button>
+            </div>
+            <div class="chain-links no-print" id="res-chains"></div>
+          </div>
+        </section>
+
+        
+
+        <div class="content-layout">
+          <article class="prose">
+            
+      <h2>How US Longarm Quilters Charge (Cents Per Square Inch Explained)</h2>
+      <p>
+        Across the United States, professional longarm quilting studios price their services by multiplying your quilt top's <strong>finished width × finished length</strong> to find the total <strong>square inches</strong>, then multiplying by a tier rate based on stitch density and complexity. For example, a <code>60″ × 72″</code> throw measures <strong>4,320 square inches</strong>. At the national average edge-to-edge (E2E) computerized pantograph rate of <strong>$0.025 (2.5 cents) per square inch</strong>, the quilting fee alone is <strong>$108.00</strong>—before batting, thread charges, or backing preparation!
+      </p>
+      <p>
+        When makers underprice custom memory quilts, T-shirt quilts, or heirloom wedding commissions, it is almost always because they forget to include longarm fees, rotary blades, machine depreciation, binding time (2 to 4 hours by itself!), and marketplace transaction fees (Etsy + payment processing takes roughly 9.5% to 10%).
+      </p>
+
+      <div class="formula-box">
+        <span class="formula-box__title">Professional Handmade Quilt Pricing Formula</span>
+        Quilt Square Inches = Finished Width × Finished Length<br>
+        Longarm Quilting Fee = Max(Studio Minimum ~$45–$55, Square Inches × Rate Per Sq. In.)<br>
+        Break-Even Cost = (Fabric + Batting + Thread + Longarm Fee) + (Hours × Hourly Wage)<br>
+        Sustainable Retail Price = Break-Even Cost × (1 + Studio Overhead &amp; Fee Markup %)
+      </div>
+
+      <h2>US Longarm Quilting Cost &amp; Custom Quilt Retail Benchmark Table</h2>
+      <div class="table-wrap">
+        <table class="cheat-table">
+          <thead>
+            <tr>
+              <th>Quilt Size</th>
+              <th>Square Inches</th>
+              <th>Light E2E ($0.020)</th>
+              <th>Standard E2E ($0.025)</th>
+              <th>Semi-Custom ($0.050)</th>
+              <th>Typical US Handmade Retail Range</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Crib (36″ × 52″)</strong></td>
+              <td>1,872 sq. in.</td>
+              <td>$45–$50 min.</td>
+              <td>$47–$55 min.</td>
+              <td>$94</td>
+              <td><strong>$185 – $320</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Throw (60″ × 72″)</strong></td>
+              <td>4,320 sq. in.</td>
+              <td>$86.40</td>
+              <td><strong>$108.00</strong></td>
+              <td>$216.00</td>
+              <td><strong>$390 – $650</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Twin (68″ × 86″)</strong></td>
+              <td>5,848 sq. in.</td>
+              <td>$116.96</td>
+              <td><strong>$146.20</strong></td>
+              <td>$292.40</td>
+              <td><strong>$525 – $850</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Full (84″ × 90″)</strong></td>
+              <td>7,560 sq. in.</td>
+              <td>$151.20</td>
+              <td><strong>$189.00</strong></td>
+              <td>$378.00</td>
+              <td><strong>$680 – $1,100</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Queen (90″ × 95″)</strong></td>
+              <td>8,550 sq. in.</td>
+              <td>$171.00</td>
+              <td><strong>$213.75</strong></td>
+              <td>$427.50</td>
+              <td><strong>$790 – $1,450+</strong></td>
+            </tr>
+            <tr>
+              <td><strong>King (108″ × 96″)</strong></td>
+              <td>10,368 sq. in.</td>
+              <td>$207.36</td>
+              <td><strong>$259.20</strong></td>
+              <td>$518.40</td>
+              <td><strong>$950 – $1,850+</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    
+            
+            
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-list">
+      
+        <div class="faq-item">
+          <h3 class="faq-item__q">Do longarm quilters measure the quilt top or the larger backing to calculate square inches?</h3>
+          <p class="faq-item__a">Standard US industry practice is to calculate square inches from the finished quilt TOP dimensions (Width × Length), not the 8-inch oversized backing—though most longarm studios enforce a $45 to $55 minimum machine-loading fee on small baby quilts or table runners.</p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-item__q">Why don't people just use '3 times materials cost' to price handmade quilts?</h3>
+          <p class="faq-item__a">The '3× materials' shortcut fails badly on intricate patchwork! A complex Judy Niemeyer paper-pieced quilt or tiny 2-inch postage-stamp scrap quilt might use the same $160 of cotton as a giant fast-sewn 10-inch Layer Cake quilt, yet take 45 extra hours of skilled labor. Always separate materials from actual hours worked.</p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-item__q">How much extra do longarm studios charge to attach quilt binding?</h3>
+          <p class="faq-item__a">Most longarm studios charge by the linear perimeter inch to attach binding: typically $0.10 to $0.15 per linear inch to machine-stitch binding to the front only, or $0.22 to $0.30 per linear inch for complete machine binding front-and-back (roughly $60 to $90 on a Throw quilt).</p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-item__q">How much deposit should I collect on a custom T-shirt or memory quilt commission?</h3>
+          <p class="faq-item__a">Always require a non-refundable 50% deposit (or 100% of materials + longarm fees, whichever is greater) alongside a written size and colorway sign-off before cutting into sentimental clothing or ordering custom yardage.</p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-item__q">Is batting cheaper to buy from my longarm quilter or bring myself?</h3>
+          <p class="faq-item__a">Purchasing batting directly off your longarm quilter's commercial roll is very often the same price or cheaper than retail packaged batting—and ensures it is crease-free and verified to stitch cleanly on their specific machine tension.</p>
+        </div>
+    </div>
+          </article>
+
+          <aside class="sidebar no-print">
+            <div class="sidebar-box">
+              <h2 class="sidebar-box__title">Next Step Calculators</h2>
+              <ul class="sidebar-links"><li><a href="/quilt-backing-calculator/">Quilt Backing &amp; Batting Calculator</a></li><li><a href="/quilt-binding-calculator/">Quilt Binding Calculator</a></li><li><a href="/quilt-size-block-calculator/">Block-to-Quilt Size &amp; Mattress Drop Planner</a></li></ul>
+            </div>
+            <div class="sidebar-box">
+              <h2 class="sidebar-box__title">Printable Cheat Sheets</h2>
+              <ul class="sidebar-links"><li><a href="/guides/how-to-price-handmade-quilts-us/">How to Price Handmade Quilts for Sale in the US (Etsy &amp; Commissions)</a></li><li><a href="/guides/preparing-quilt-for-longarm-quilter/">Longarm Quilting Prep Checklist: Overages, Seams &amp; Borders</a></li><li><a href="/guides/standard-quilt-sizes-chart/">Standard US Quilt Sizes Chart (Crib to Cal King)</a></li></ul>
+            </div>
+            
+          </aside>
+        </div>
+      </div>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container site-footer__grid">
+      <div class="site-footer__brand">
+        <a class="brand" href="/">
+          <span class="brand__name">Quilt Math Hub</span>
+        </a>
+        <p class="site-footer__desc">
+          Built for American quilters, longarm studios, and guild workshops. Every formula uses standard US 1/4-inch seam allowances, fractional inch inputs, and 1/8-yard fabric shop rounding.
+        </p>
+        <p class="site-footer__note">
+          Questions or pattern check requests? Email <a href="mailto:hello@quiltmathhub.com">hello@quiltmathhub.com</a>
+        </p>
+      </div>
+
+      <div>
+        <h2 class="site-footer__heading">Core Calculators</h2>
+        <ul class="site-footer__links">
+          <li><a href="/quilt-backing-calculator/">Quilt Backing &amp; 108&quot; Wideback</a></li>
+          <li><a href="/quilt-binding-calculator/">Straight &amp; Continuous Bias Binding</a></li>
+          <li><a href="/hst-calculator/">HST (2, 4 &amp; 8-at-a-Time) &amp; QST</a></li>
+          <li><a href="/quilt-border-sashing-calculator/">Borders, Sashing &amp; Cornerstones</a></li>
+          <li><a href="/quilt-size-block-calculator/">Block-to-Bed Size &amp; Mattress Drop</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="site-footer__heading">More Tools &amp; Charts</h2>
+        <ul class="site-footer__links">
+          <li><a href="/precut-yardage-converter/">Fat Quarter &amp; Pre-Cut Converter</a></li>
+          <li><a href="/fabric-cutting-calculator/">Fabric Piece Yield Optimizer</a></li>
+          <li><a href="/flying-geese-calculator/">No-Waste 4-at-a-Time Flying Geese</a></li>
+          <li><a href="/quilt-pricing-cost-calculator/">Quilt Pricing &amp; Longarm Cost</a></li>
+          <li><a href="/guides/standard-quilt-sizes-chart/">US Standard Quilt Sizes Chart</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="site-footer__heading">Standards &amp; Policies</h2>
+        <ul class="site-footer__links">
+          <li><a href="/about/">About Quilt Math Hub</a></li>
+          <li><a href="/editorial-policy/">Formula Verification Policy</a></li>
+          <li><a href="/contact/">Contact Us</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy (US CCPA &amp; Cookies)</a></li>
+          <li><a href="/terms-of-service/">Terms of Service</a></li>
+          <li><a href="/sitemap.xml">XML Sitemap</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container site-footer__bottom">
+      <p>&copy; 2026 Quilt Math Hub (quiltmathhub.com). All calculations use US Imperial units (inches &amp; yards). Always verify usable Width of Fabric (WOF) after pre-washing.</p>
+    </div>
+  </footer>
+
+  <script src="/assets/calculators.js" defer></script>
+</body>
+</html>

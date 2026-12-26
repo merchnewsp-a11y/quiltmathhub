@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /saved-projects/
+
+Sitemap: https://quiltmathhub.com/sitemap.xml

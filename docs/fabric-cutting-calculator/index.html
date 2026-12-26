@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fabric Cutting Calculator – How Many Squares &amp; Strips Per Yard</title>
+  <meta name="description" content="Calculate how many squares, rectangles, or strips you can cut from any yardage or Fat Quarter. Automatically compares lengthwise vs. crosswise cuts to minimize waste.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://quiltmathhub.com/fabric-cutting-calculator/">
+
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Quilt Math Hub">
+  <meta property="og:title" content="Fabric Cutting Calculator – How Many Squares &amp; Strips Per Yard">
+  <meta property="og:description" content="Calculate how many squares, rectangles, or strips you can cut from any yardage or Fat Quarter. Automatically compares lengthwise vs. crosswise cuts to minimize waste.">
+  <meta property="og:url" content="https://quiltmathhub.com/fabric-cutting-calculator/">
+  <meta property="og:image" content="https://quiltmathhub.com/assets/quilt-studio-hero.jpg">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fabric Cutting Calculator – How Many Squares &amp; Strips Per Yard">
+  <meta name="twitter:description" content="Calculate how many squares, rectangles, or strips you can cut from any yardage or Fat Quarter. Automatically compares lengthwise vs. crosswise cuts to minimize waste.">
+  <meta name="twitter:image" content="https://quiltmathhub.com/assets/quilt-studio-hero.jpg">
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1094716319421235" crossorigin="anonymous"></script>
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Fabric Piece Count & Strip Cutting Calculator","url":"https://quiltmathhub.com/fabric-cutting-calculator/","description":"Calculate how many squares, rectangles, or strips you can cut from any yardage or Fat Quarter. Automatically compares lengthwise vs. crosswise cuts to minimize waste.","applicationCategory":"DesignApplication","operatingSystem":"Any","inLanguage":"en-US","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Should I enter finished or unfinished patch measurements into the cutting calculator?","acceptedAnswer":{"@type":"Answer","text":"Always enter the UNFINISHED cut size (which equals Finished Size + 1/2 inch for standard 1/4-inch seams on both sides). For example, if a block needs rectangles that finish at 2\" × 4\", enter 2.5 and 4.5 as your cut dimensions."}},{"@type":"Question","name":"Does rotating rectangles 90 degrees affect directional fabric prints?","acceptedAnswer":{"@type":"Answer","text":"Yes! Solid fabrics, blenders, dots, and non-directional florals can be rotated freely to maximize piece yield. If your fabric has a strict one-way directional motif (such as standing animals, upright stripes, or text), verify which way the motif runs across the bolt before choosing the rotated layout."}},{"@type":"Question","name":"Why should I square up the fold edge before cutting WOF strips?","acceptedAnswer":{"@type":"Answer","text":"Fabric often shifts slightly as it is wound onto cardboard bolts at the mill, creating a gentle 'V' or 'elbow' bend at the center fold if you cut straight off the bolt without straightening. Fold selvage-to-selvage until the cloth hangs without diagonal ripples, then take one clean 1/4-inch truing cut along the left edge before cutting your measured strips."}},{"@type":"Question","name":"How much extra yardage should I add for a straightening cut and pre-wash shrinkage?","acceptedAnswer":{"@type":"Answer","text":"Adding 2 to 3 inches (roughly 1/8 yard) onto any calculated bolt purchase easily covers your initial squaring-up cut plus typical 3% cotton shrinkage."}},{"@type":"Question","name":"How many 2.5-inch strips are in 1 yard of fabric?","acceptedAnswer":{"@type":"Answer","text":"Dividing 36 inches by 2.5 inches equals 14.4, which yields 14 full 2.5\" × 42\" strips from a cleanly cut 1-yard piece (leaving a 1-inch sliver for truing up)."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://quiltmathhub.com/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://quiltmathhub.com/calculators/"},{"@type":"ListItem","position":3,"name":"Fabric Piece & Strip Cutting Optimizer","item":"https://quiltmathhub.com/fabric-cutting-calculator/"}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to calculator or main content</a>
+
+  <div class="print-only print-header">
+    <strong>Quilt Math Hub — Printable Cutting &amp; Yardage Worksheet</strong>
+    <span>https://quiltmathhub.com/fabric-cutting-calculator/</span>
+  </div>
+
+  <header class="site-header no-print">
+    <div class="container site-header__inner">
+      <a class="brand" href="/" aria-label="Quilt Math Hub Home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="32" height="32" rx="6" fill="#FAF7F2" stroke="#1B2537" stroke-width="2"/>
+            <path d="M18 2L26 10L18 18L10 10L18 2Z" fill="#B64B2B"/>
+            <path d="M34 18L26 26L18 18L26 10L34 18Z" fill="#2C4C7E"/>
+            <path d="M18 34L10 26L18 18L26 26L18 34Z" fill="#B64B2B"/>
+            <path d="M2 18L10 10L18 18L10 26L2 18Z" fill="#2C4C7E"/>
+            <rect x="13" y="13" width="10" height="10" fill="#FAF7F2" stroke="#1B2537" stroke-width="1.5"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">Quilt Math Hub</span>
+          <span class="brand__sub">US Yardage &amp; Cutting Tools</span>
+        </span>
+      </a>
+
+      <button class="mobile-menu-btn" id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="mobile-menu-btn__label">Menu</span>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav class="site-nav" id="primary-navigation" aria-label="Primary Navigation">
+        <div class="nav-dropdown" id="calc-dropdown-wrap">
+          <button class="site-nav__link nav-dropdown__trigger is-active" id="calc-dropdown-btn" type="button" aria-expanded="false">
+            Calculators
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5"/></svg>
+          </button>
+          <div class="nav-dropdown__panel" id="calc-dropdown-panel">
+            <div class="nav-dropdown__grid">
+              
+      <a class="nav-dropdown__link" href="/quilt-backing-calculator/">
+        <span class="nav-dropdown__title">Quilt Backing &amp; Batting</span>
+        <span class="nav-dropdown__meta">Most Popular</span>
+      </a>
+      <a class="nav-dropdown__link" href="/quilt-binding-calculator/">
+        <span class="nav-dropdown__title">Straight &amp; Bias Binding</span>
+        <span class="nav-dropdown__meta">2.25&quot; &amp; 2.5&quot;</span>
+      </a>
+      <a class="nav-dropdown__link" href="/hst-calculator/">
+        <span class="nav-dropdown__title">HST &amp; QST Triangles</span>
+        <span class="nav-dropdown__meta">2, 4 &amp; 8-at-a-Time</span>
+      </a>
+      <a class="nav-dropdown__link" href="/quilt-border-sashing-calculator/">
+        <span class="nav-dropdown__title">Borders, Sashing &amp; Cornerstones</span>
+        <span class="nav-dropdown__meta">Butted &amp; Mitered</span>
+      </a>
+      <a class="nav-dropdown__link" href="/quilt-size-block-calculator/">
+        <span class="nav-dropdown__title">Block-to-Bed Size &amp; Drop</span>
+        <span class="nav-dropdown__meta">Crib to Cal King</span>
+      </a>
+      <a class="nav-dropdown__link" href="/precut-yardage-converter/">
+        <span class="nav-dropdown__title">Pre-Cut &amp; Fat Quarter Converter</span>
+        <span class="nav-dropdown__meta">FQ / Jelly / Charm</span>
+      </a>
+      <a class="nav-dropdown__link" href="/fabric-cutting-calculator/">
+        <span class="nav-dropdown__title">Piece Yield &amp; Strip Cutting</span>
+        <span class="nav-dropdown__meta">Waste Optimizer</span>
+      </a>
+      <a class="nav-dropdown__link" href="/flying-geese-calculator/">
+        <span class="nav-dropdown__title">No-Waste Flying Geese</span>
+        <span class="nav-dropdown__meta">4-at-a-Time</span>
+      </a>
+      <a class="nav-dropdown__link" href="/quilt-pricing-cost-calculator/">
+        <span class="nav-dropdown__title">Quilt Cost &amp; Longarm Pricing</span>
+        <span class="nav-dropdown__meta">Etsy &amp; Custom</span>
+      </a>
+      <a class="nav-dropdown__link" href="/quilt-block-palette-planner/">
+        <span class="nav-dropdown__title">Interactive Block &amp; Color Planner</span>
+        <span class="nav-dropdown__meta">Visual Studio</span>
+      </a>
+            </div>
+            <div class="nav-dropdown__footer">
+              <a href="/calculators/">Browse all 10 US quilting calculators &amp; studio tools &rarr;</a>
+            </div>
+          </div>
+        </div>
+        <a class="site-nav__link " href="/quilt-block-palette-planner/">Block Studio</a>
+        <a class="site-nav__link " href="/guides/">Charts &amp; Guides</a>
+        <a class="site-nav__link " href="/about/">How We Verify</a>
+        <a class="site-nav__saved " href="/saved-projects/" id="nav-saved-link">
+          <span>Cutting List</span>
+          <span class="saved-count-badge" id="saved-count-badge">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+  <nav class="breadcrumbs no-print" aria-label="Breadcrumb">
+    <ol class="breadcrumbs__list"><li class="breadcrumbs__item"><a href="/">Home</a></li><li class="breadcrumbs__item"><a href="/calculators/">Calculators</a></li><li class="breadcrumbs__item" aria-current="page">Fabric Piece &amp; Strip Cutting Optimizer</li></ol>
+  </nav></div>
+    
+      <div class="container">
+        <div class="page-intro">
+          <h1>Fabric Piece Count &amp; Strip Cutting Calculator</h1>
+          <p class="hero__lead" style="margin-bottom:0.5rem;">Test whether turning your ruler 90 degrees squeezes extra patches out of your fabric! Compare crosswise vs. lengthwise strip sub-cutting and find the exact yardage required for any target piece count.</p>
+          <div class="page-intro__meta">
+            <span>Units: <strong>US Imperial (Inches &amp; 1/8-Yard Steps)</strong></span>
+            <span>Formula Standard: <a href="/editorial-policy/">Verified 1/4″ Seam &amp; WOF Math</a></span>
+          </div>
+        </div>
+
+        <section class="workbench" data-calc-engine="cutting" aria-label="Fabric Piece &amp; Strip Cutting Optimizer Interactive Workbench">
+          <div class="panel">
+            <div class="panel__head">
+              <h2 class="panel__title">1. Enter Your Measurements</h2>
+              <span style="font-size:0.78rem;color:var(--ink-muted);">Updates automatically</span>
+            </div>
+            <div class="preset-bar no-print" aria-label="Quick Size Presets">
+              
+      <button type="button" class="preset-chip is-active" data-preset='{"fc-fw":"42","fc-fl":"36","fc-pw":"4.5","fc-pl":"6.5","fc-need":"48"}'>1 Yard → 4.5×6.5″ Patches</button>
+      <button type="button" class="preset-chip" data-preset='{"fc-fw":"21","fc-fl":"18","fc-pw":"3.5","fc-pl":"6.5","fc-need":"24"}'>Fat Quarter → 3.5×6.5″</button>
+      <button type="button" class="preset-chip" data-preset='{"fc-fw":"42","fc-fl":"18","fc-pw":"5","fc-pl":"5","fc-need":"42"}'>1/2 Yard → 5″ Charms</button>
+      <button type="button" class="preset-chip" data-preset='{"fc-fw":"42","fc-fl":"36","fc-pw":"2.5","fc-pl":"2.5","fc-need":"120"}'>1 Yard → 2.5″ Mini Squares</button>
+    
+            </div>
+            <div class="form-grid">
+              
+      <div class="field">
+        <label class="field__label" for="fc-fw">Available Fabric Width <span class="field__unit">in. (WOF)</span></label>
+        <input class="field__input" id="fc-fw" type="text" value="42" inputmode="decimal">
+        <span class="field__hint">42″ standard bolt, 21″ Fat Quarter</span>
+      </div>
+      <div class="field">
+        <label class="field__label" for="fc-fl">Available Fabric Length <span class="field__unit">in.</span></label>
+        <input class="field__input" id="fc-fl" type="text" value="36" inputmode="decimal">
+        <span class="field__hint">36″ = 1 yd, 18″ = 1/2 yd or FQ</span>
+      </div>
+      <div class="field">
+        <label class="field__label" for="fc-pw">Cut Piece Width <span class="field__unit">in.</span></label>
+        <input class="field__input" id="fc-pw" type="text" value="4.5" inputmode="decimal">
+        <span class="field__hint">Include 1/2″ seam allowance!</span>
+      </div>
+      <div class="field">
+        <label class="field__label" for="fc-pl">Cut Piece Height <span class="field__unit">in.</span></label>
+        <input class="field__input" id="fc-pl" type="text" value="6.5" inputmode="decimal">
+      </div>
+      <div class="field field--full">
+        <label class="field__label" for="fc-need">Total Pieces Needed for Your Quilt <span class="field__unit">count</span></label>
+        <input class="field__input" id="fc-need" type="number" min="1" value="48">
+      </div>
+    
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel__head">
+              <h2 class="panel__title">2. Yardage &amp; Cutting Plan</h2>
+              <span style="font-family:var(--font-mono);font-size:0.76rem;color:var(--accent-sage);font-weight:700;">1/8 YD SHOP ROUNDING</span>
+            </div>
+
+            <div class="result-hero" aria-live="polite">
+              <div>
+                <span class="result-hero__label" id="res-hero-label">Recommended Fabric to Buy</span>
+                <div class="result-hero__value" id="res-hero-value">—</div>
+                <div class="result-hero__sub" id="res-hero-sub">Calculating...</div>
+              </div>
+            </div>
+
+            <div class="metrics-list" id="res-metrics"></div>
+
+            <div class="diagram-stage">
+              <div class="diagram-stage__title">
+                <span id="res-diagram-title">Cutting &amp; Seam Blueprint</span>
+                <span>SVG Scale Preview</span>
+              </div>
+              <div id="res-diagram-svg"></div>
+            </div>
+
+            <div class="cutting-steps">
+              <div class="cutting-steps__title">Step-by-Step Rotary Cutting Plan</div>
+              <ol id="res-steps"></ol>
+            </div>
+
+            <div class="result-actions no-print">
+              <button type="button" class="btn btn--primary btn--sm" id="btn-save-project">Save to Cutting List</button>
+              <button type="button" class="btn btn--secondary btn--sm" id="btn-print-sheet">Print / Save PDF Worksheet</button>
+              <button type="button" class="btn btn--secondary btn--sm" id="btn-copy-summary">Copy Summary</button>
+            </div>
+            <div class="chain-links no-print" id="res-chains"></div>
+          </div>
+        </section>
+
+        
+
+        <div class="content-layout">
+          <article class="prose">
+            
+      <h2>How Rotating Rectangular Cuts 90 Degrees Saves Expensive Yardage</h2>
+      <p>
+        Whenever you cut non-square rectangles (such as <code>3 1/2″ × 6 1/2″</code> Rail Fence logs, Brick Quilt tiles, or background sashing rectangles), the order in which you slice your initial Width-of-Fabric strips directly determines how much cotton ends up in your scrap basket.
+      </p>
+      <p>
+        Consider cutting <strong>4 1/2″ × 6 1/2″ rectangles</strong> from a 1-yard cut (<code>42″ wide × 36″ long</code>):
+      </p>
+      <ul>
+        <li><strong>Option A (6 1/2″ strips × 4 1/2″ sub-cuts):</strong> Across 42″ WOF you get <code>floor(42 ÷ 4.5) = 9</code> pieces per strip, and along 36″ length you only fit <code>floor(36 ÷ 6.5) = 5</code> strips—yielding <strong>45 pieces</strong>.</li>
+        <li><strong>Option B (4 1/2″ strips × 6 1/2″ sub-cuts):</strong> Along 36″ length you fit an exact <code>floor(36 ÷ 4.5) = 8</code> strips with zero lengthwise waste, and across 42″ WOF you get <code>floor(42 ÷ 6.5) = 6</code> pieces per strip—yielding <strong>48 pieces</strong>! Simply rotating your cutting orientation gave you 3 bonus patches free.</li>
+      </ul>
+
+      <div class="formula-box">
+        <span class="formula-box__title">Strip-Then-Subcut Yardage Formula</span>
+        Orientation A Yield = floor(Fabric Width ÷ Piece Width) × floor(Fabric Length ÷ Piece Height)<br>
+        Orientation B Yield = floor(Fabric Width ÷ Piece Height) × floor(Fabric Length ÷ Piece Width)<br>
+        Bolt Yardage Needed = ceil(Pieces Needed ÷ Pieces Per WOF Strip) × Strip Height ÷ 36
+      </div>
+
+      <h2>How Many Squares Are in 1 Yard, 1/2 Yard &amp; 1 Fat Quarter? (40″ vs. 42″ WOF)</h2>
+      <div class="table-wrap">
+        <table class="cheat-table">
+          <thead>
+            <tr>
+              <th>Cut Square Size</th>
+              <th>Finished Size</th>
+              <th>Per 42″ WOF Strip</th>
+              <th>1 Fat Quarter (18×21″)</th>
+              <th>1/2 Yard (18×42″)</th>
+              <th>1 Full Yard (36×42″)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>2″ × 2″</strong></td>
+              <td>1 1/2″</td>
+              <td>21 squares</td>
+              <td>90 squares</td>
+              <td>189 squares</td>
+              <td><strong>378 squares</strong></td>
+            </tr>
+            <tr>
+              <td><strong>2 1/2″ × 2 1/2″</strong></td>
+              <td>2″</td>
+              <td>16 squares</td>
+              <td>56 squares</td>
+              <td>112 squares</td>
+              <td><strong>224 squares</strong></td>
+            </tr>
+            <tr>
+              <td><strong>3″ × 3″</strong></td>
+              <td>2 1/2″</td>
+              <td>14 squares</td>
+              <td>42 squares</td>
+              <td>84 squares</td>
+              <td><strong>168 squares</strong></td>
+            </tr>
+            <tr>
+              <td><strong>3 1/2″ × 3 1/2″</strong></td>
+              <td>3″</td>
+              <td>12 squares</td>
+              <td>30 squares</td>
+              <td>60 squares</td>
+              <td><strong>120 squares</strong></td>
+            </tr>
+            <tr>
+              <td><strong>4″ × 4″</strong></td>
+              <td>3 1/2″</td>
+              <td>10 squares</td>
+              <td>20 squares</td>
+              <td>40 squares</td>
+              <td><strong>90 squares</strong></td>
+            </tr>
+            <tr>
+              <td><strong>4 1/2″ × 4 1/2″</strong></td>
+              <td>4″</td>
+              <td>9 squares</td>
+              <td>16 squares</td>
+              <td>36 squares</td>
+              <td><strong>72 squares</strong></td>
+            </tr>
+            <tr>
+              <td><strong>5″ × 5″ (Charm)</strong></td>
+              <td>4 1/2″</td>
+              <td>8 squares</td>
+              <td>12 squares</td>
+              <td>24 squares</td>
+              <td><strong>56 squares</strong></td>
+            </tr>
+            <tr>
+              <td><strong>6 1/2″ × 6 1/2″</strong></td>
+              <td>6″</td>
+              <td>6 squares</td>
+              <td>6 squares</td>
+              <td>12 squares</td>
+              <td><strong>30 squares</strong></td>
+            </tr>
+            <tr>
+              <td><strong>10″ × 10″ (Layer)</strong></td>
+              <td>9 1/2″</td>
+              <td>4 squares</td>
+              <td>2 squares</td>
+              <td>4 squares</td>
+              <td><strong>12 squares</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    
+            
+            
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-list">
+      
+        <div class="faq-item">
+          <h3 class="faq-item__q">Should I enter finished or unfinished patch measurements into the cutting calculator?</h3>
+          <p class="faq-item__a">Always enter the UNFINISHED cut size (which equals Finished Size + 1/2 inch for standard 1/4-inch seams on both sides). For example, if a block needs rectangles that finish at 2&quot; × 4&quot;, enter 2.5 and 4.5 as your cut dimensions.</p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-item__q">Does rotating rectangles 90 degrees affect directional fabric prints?</h3>
+          <p class="faq-item__a">Yes! Solid fabrics, blenders, dots, and non-directional florals can be rotated freely to maximize piece yield. If your fabric has a strict one-way directional motif (such as standing animals, upright stripes, or text), verify which way the motif runs across the bolt before choosing the rotated layout.</p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-item__q">Why should I square up the fold edge before cutting WOF strips?</h3>
+          <p class="faq-item__a">Fabric often shifts slightly as it is wound onto cardboard bolts at the mill, creating a gentle 'V' or 'elbow' bend at the center fold if you cut straight off the bolt without straightening. Fold selvage-to-selvage until the cloth hangs without diagonal ripples, then take one clean 1/4-inch truing cut along the left edge before cutting your measured strips.</p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-item__q">How much extra yardage should I add for a straightening cut and pre-wash shrinkage?</h3>
+          <p class="faq-item__a">Adding 2 to 3 inches (roughly 1/8 yard) onto any calculated bolt purchase easily covers your initial squaring-up cut plus typical 3% cotton shrinkage.</p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-item__q">How many 2.5-inch strips are in 1 yard of fabric?</h3>
+          <p class="faq-item__a">Dividing 36 inches by 2.5 inches equals 14.4, which yields 14 full 2.5&quot; × 42&quot; strips from a cleanly cut 1-yard piece (leaving a 1-inch sliver for truing up).</p>
+        </div>
+    </div>
+          </article>
+
+          <aside class="sidebar no-print">
+            <div class="sidebar-box">
+              <h2 class="sidebar-box__title">Next Step Calculators</h2>
+              <ul class="sidebar-links"><li><a href="/precut-yardage-converter/">Pre-Cut &amp; Fat Quarter Converter</a></li><li><a href="/hst-calculator/">HST &amp; QST Triangle Calculator</a></li><li><a href="/flying-geese-calculator/">No-Waste Flying Geese Calculator</a></li></ul>
+            </div>
+            <div class="sidebar-box">
+              <h2 class="sidebar-box__title">Printable Cheat Sheets</h2>
+              <ul class="sidebar-links"><li><a href="/guides/fat-quarter-cutting-yield-chart/">Fat Quarter, 1/2 Yard &amp; 1 Yard Square Cutting Yield Chart</a></li><li><a href="/guides/precut-fabric-dimensions-guide/">Pre-Cut Fabric Dimensions: Jelly Roll, Charm Pack &amp; Layer Cake</a></li><li><a href="/guides/scant-quarter-inch-seam-guide/">Mastering the Scant 1/4-Inch Seam Allowance</a></li></ul>
+            </div>
+            
+          </aside>
+        </div>
+      </div>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container site-footer__grid">
+      <div class="site-footer__brand">
+        <a class="brand" href="/">
+          <span class="brand__name">Quilt Math Hub</span>
+        </a>
+        <p class="site-footer__desc">
+          Built for American quilters, longarm studios, and guild workshops. Every formula uses standard US 1/4-inch seam allowances, fractional inch inputs, and 1/8-yard fabric shop rounding.
+        </p>
+        <p class="site-footer__note">
+          Questions or pattern check requests? Email <a href="mailto:hello@quiltmathhub.com">hello@quiltmathhub.com</a>
+        </p>
+      </div>
+
+      <div>
+        <h2 class="site-footer__heading">Core Calculators</h2>
+        <ul class="site-footer__links">
+          <li><a href="/quilt-backing-calculator/">Quilt Backing &amp; 108&quot; Wideback</a></li>
+          <li><a href="/quilt-binding-calculator/">Straight &amp; Continuous Bias Binding</a></li>
+          <li><a href="/hst-calculator/">HST (2, 4 &amp; 8-at-a-Time) &amp; QST</a></li>
+          <li><a href="/quilt-border-sashing-calculator/">Borders, Sashing &amp; Cornerstones</a></li>
+          <li><a href="/quilt-size-block-calculator/">Block-to-Bed Size &amp; Mattress Drop</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="site-footer__heading">More Tools &amp; Charts</h2>
+        <ul class="site-footer__links">
+          <li><a href="/precut-yardage-converter/">Fat Quarter &amp; Pre-Cut Converter</a></li>
+          <li><a href="/fabric-cutting-calculator/">Fabric Piece Yield Optimizer</a></li>
+          <li><a href="/flying-geese-calculator/">No-Waste 4-at-a-Time Flying Geese</a></li>
+          <li><a href="/quilt-pricing-cost-calculator/">Quilt Pricing &amp; Longarm Cost</a></li>
+          <li><a href="/guides/standard-quilt-sizes-chart/">US Standard Quilt Sizes Chart</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="site-footer__heading">Standards &amp; Policies</h2>
+        <ul class="site-footer__links">
+          <li><a href="/about/">About Quilt Math Hub</a></li>
+          <li><a href="/editorial-policy/">Formula Verification Policy</a></li>
+          <li><a href="/contact/">Contact Us</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy (US CCPA &amp; Cookies)</a></li>
+          <li><a href="/terms-of-service/">Terms of Service</a></li>
+          <li><a href="/sitemap.xml">XML Sitemap</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container site-footer__bottom">
+      <p>&copy; 2026 Quilt Math Hub (quiltmathhub.com). All calculations use US Imperial units (inches &amp; yards). Always verify usable Width of Fabric (WOF) after pre-washing.</p>
+    </div>
+  </footer>
+
+  <script src="/assets/calculators.js" defer></script>
+</body>
+</html>

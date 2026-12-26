@@ -1,0 +1,11 @@
+{
+  "name": "quilt-math-hub",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Free US Quilting Calculators, Visual Cutting Diagrams & Printable Yardage Charts — Quilt Math Hub (quiltmathhub.com)",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node server.mjs"
+  }
+}
